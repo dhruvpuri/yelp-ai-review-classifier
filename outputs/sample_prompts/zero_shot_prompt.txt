@@ -1,0 +1,16 @@
+# Zero Shot Prompt Template
+# Version: 1.0
+# Template Type: ZeroShotPrompt
+# Generated for sample review: "The food was decent, but the service was slow."
+
+## Generated Prompt:
+
+Classify the following Yelp review into 1–5 stars. Output in strict JSON: { "stars": X, "explanation": "..." }
+
+Review: "The food was decent, but the service was slow."
+
+## Template Content:
+
+Classify the following Yelp review into 1–5 stars. Output in strict JSON: { "stars": X, "explanation": "..." }
+
+Review: "{review_text}" 

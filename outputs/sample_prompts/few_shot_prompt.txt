@@ -1,0 +1,27 @@
+# Few Shot Prompt Template
+# Version: 1.0
+# Template Type: FewShotPrompt
+# Generated for sample review: "The food was decent, but the service was slow."
+
+## Generated Prompt:
+
+Classify Yelp reviews. Output must be: { "stars": X, "explanation": "..." }
+
+Review: "Amazing food and incredible service! Best restaurant experience ever."
+{ "stars": 5, "explanation": "Extremely positive review with superlatives." }
+
+Review: "Food was okay, nothing special. Service was average."
+{ "stars": 3, "explanation": "Neutral review with mixed but average sentiment." }
+
+Review: "Terrible experience. Cold food, rude staff. Never coming back."
+{ "stars": 1, "explanation": "Very negative review with multiple complaints." }
+
+Review: "The food was decent, but the service was slow."
+
+## Template Content:
+
+Classify Yelp reviews. Output must be: { "stars": X, "explanation": "..." }
+
+{examples}
+
+Review: "{review_text}" 

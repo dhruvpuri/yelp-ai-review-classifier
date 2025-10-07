@@ -1,0 +1,30 @@
+# Chain Of Thought Prompt Template
+# Version: 1.0
+# Template Type: ChainOfThoughtPrompt
+# Generated for sample review: "The food was decent, but the service was slow."
+
+## Generated Prompt:
+
+Analyze the following review step by step, then provide a star rating.
+
+Review: "The food was decent, but the service was slow."
+
+Please:
+1. List positive aspects.
+2. List negative aspects.
+3. Decide on a 1–5 stars rating and explain.
+
+Output as JSON: { "reasoning": "...", "stars": X, "explanation": "..." }
+
+## Template Content:
+
+Analyze the following review step by step, then provide a star rating.
+
+Review: "{review_text}"
+
+Please:
+1. List positive aspects.
+2. List negative aspects.
+3. Decide on a 1–5 stars rating and explain.
+
+Output as JSON: {{ "reasoning": "...", "stars": X, "explanation": "..." }}

@@ -1,0 +1,34 @@
+# Multi Objective Prompt Template
+# Version: 1.0
+# Template Type: MultiObjectivePrompt
+# Generated for sample review: "The food was decent, but the service was slow."
+
+## Generated Prompt:
+
+For the following review, output:
+1. Star rating (1–5)
+2. Main complaint or compliment (short phrase)
+3. Short, polite business response
+
+Output as JSON: {
+  "stars": X,
+  "key_point": "...",
+  "business_response": "..."
+}
+
+Review: "The food was decent, but the service was slow."
+
+## Template Content:
+
+For the following review, output:
+1. Star rating (1–5)
+2. Main complaint or compliment (short phrase)
+3. Short, polite business response
+
+Output as JSON: {{
+  "stars": X,
+  "key_point": "...",
+  "business_response": "..."
+}}
+
+Review: "{review_text}" 

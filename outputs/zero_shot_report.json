@@ -1,0 +1,363 @@
+{
+  "config": {
+    "experiment_name": "orchestrated_experiment_zero_shot",
+    "dataset_name": "yelp_review_full",
+    "dataset_split": "test",
+    "sample_size": 2,
+    "prompt_type": "zero_shot",
+    "prompt_version": "1.0",
+    "model_name": "gemini-flash-latest",
+    "model_parameters": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 40,
+      "max_output_tokens": 2048
+    },
+    "batch_size": 10,
+    "max_concurrent_requests": 5,
+    "random_seed": 42,
+    "use_cache": true,
+    "few_shot_examples": null
+  },
+  "experiment_id": 35,
+  "dataset_metadata": {
+    "dataset_name": "yelp_review_full",
+    "split": "test",
+    "original_size": 50000,
+    "final_size": 2,
+    "processing_steps": [
+      "text_preprocessing",
+      "length_filtering",
+      "subsampling"
+    ],
+    "sampling_info": {
+      "sample_size": 2,
+      "original_size": 50000,
+      "stratified": true,
+      "seed": 42
+    },
+    "provenance_record": {
+      "dataset_name": "yelp_review_full",
+      "split": "test",
+      "hash": "dd81dfa11cb9772b9d6133094810dd7eb3f45d4d427fae4a0d6b2143b408ddbf",
+      "timestamp": "2025-10-08T01:06:19.464482",
+      "num_samples": 2,
+      "columns": [
+        "text",
+        "stars",
+        "original_label",
+        "text_length",
+        "is_valid_length"
+      ],
+      "preprocessing_steps": [
+        "text_preprocessing",
+        "length_filtering",
+        "subsampling"
+      ],
+      "sampling_info": {
+        "sample_size": 2,
+        "original_size": 50000,
+        "stratified": true,
+        "seed": 42
+      },
+      "features": "{'text': Value('string'), 'stars': Value('int64'), 'original_label': Value('int64'), 'text_length': Value('int64'), 'is_valid_length': Value('bool')}",
+      "class_distribution": {
+        "2": 1,
+        "1": 1
+      }
+    },
+    "validation_results": {
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "sample_count": 2,
+      "columns": [
+        "text",
+        "stars",
+        "original_label",
+        "text_length",
+        "is_valid_length"
+      ]
+    },
+    "text_statistics": {
+      "count": 2,
+      "min_length": 293,
+      "max_length": 742,
+      "mean_length": 517.5,
+      "median_length": 742,
+      "q25_length": 293,
+      "q75_length": 742,
+      "valid_length_count": 2,
+      "valid_length_percentage": 100.0
+    },
+    "sample_statistics": {
+      "total_samples": 2,
+      "columns": [
+        "text",
+        "stars",
+        "original_label",
+        "text_length",
+        "is_valid_length"
+      ],
+      "class_distribution": {
+        "2": 1,
+        "1": 1
+      },
+      "num_classes": 2,
+      "min_class_size": 1,
+      "max_class_size": 1,
+      "balance_ratio": 1.0
+    }
+  },
+  "model_info": {
+    "model_name": "gemini-flash-latest",
+    "display_name": "gemini-flash-latest",
+    "description": "Gemini Pro model",
+    "version": "latest",
+    "input_token_limit": 30720,
+    "output_token_limit": 2048,
+    "supported_generation_methods": [
+      "generateContent"
+    ],
+    "temperature_range": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "top_p_range": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "top_k_range": {
+      "min": 1,
+      "max": 40
+    },
+    "retrieved_at": "2025-10-08T01:06:19.517001"
+  },
+  "responses": [
+    {
+      "response_id": 117,
+      "review_text": "After visiting Earnhardt Lexus looking at the ES300h but not really getting serious I went to Bell Lexus thinking they would have a better selection. They didn't but I took a test drive anyway. \\nAfter a short test drive we sat down to go over the numbers. I was unimpressed with the negotiations. Although they were polite, they seemed relatively dysfunctional. Earnhardt had mentioned incentive financing which oddly the Bell Lexus folks couldn't or wouldn't match.\\nI went back to Earnhardt and got the car I wanted at a better price, with the financing Bell didn't (wouldn't) offer, and a better deal on my trade-in. \\nTo summarize, Bell Lexus was not really competitive on price, financing, or trade-in, but other than that they were OK.",
+      "ground_truth_stars": 2,
+      "predicted_stars": 1,
+      "raw_response": "```json\n{\n  \"stars\": 1,\n  \"explanation\": \"The review is overwhelmingly negative and explicitly states that the dealership failed to be competitive on the three most important factors in a car purchase: price, financing, and trade-in value. The reviewer ultimately purchased the vehicle from a competitor (Earnhardt) who offered a better deal on all counts. The process was described as 'dysfunctional,' and the final summary is highly sarcastic, indicating severe dissatisfaction. A 1-star rating is appropriate because the dealership failed in its core function and actively lost the customer due to poor performance and non-competitive offers.\"\n}\n```",
+      "parsed_json": {
+        "stars": 1,
+        "explanation": "The review is overwhelmingly negative and explicitly states that the dealership failed to be competitive on the three most important factors in a car purchase: price, financing, and trade-in value. The reviewer ultimately purchased the vehicle from a competitor (Earnhardt) who offered a better deal on all counts. The process was described as 'dysfunctional,' and the final summary is highly sarcastic, indicating severe dissatisfaction. A 1-star rating is appropriate because the dealership failed in its core function and actively lost the customer due to poor performance and non-competitive offers."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "The review is overwhelmingly negative and explicitly states that the dealership failed to be competitive on the three most important factors in a car purchase: price, financing, and trade-in value. The reviewer ultimately purchased the vehicle from a competitor (Earnhardt) who offered a better deal on all counts. The process was described as 'dysfunctional,' and the final summary is highly sarcastic, indicating severe dissatisfaction. A 1-star rating is appropriate because the dealership failed in its core function and actively lost the customer due to poor performance and non-competitive offers."
+    },
+    {
+      "response_id": 118,
+      "review_text": "I went there last week it wasn't even busy I waited 15 plus min and no one came to take my order! I had to walk out of this joint It should be ashamed to be have a location on old town and piss people off and run their business like an amateur little kids! I hope you guys shut down very soon!",
+      "ground_truth_stars": 1,
+      "predicted_stars": 1,
+      "raw_response": "```json\n{\n  \"stars\": 1,\n  \"explanation\": \"This review is classified as 1 star because the customer experienced a complete failure of service. Despite the restaurant not being busy, the customer waited over 15 minutes and was completely ignored, forcing them to walk out without placing an order. The language used is extremely hostile and negative ('I hope you guys shut down very soon!'), indicating maximal dissatisfaction and a completely failed customer experience.\"\n}\n```",
+      "parsed_json": {
+        "stars": 1,
+        "explanation": "This review is classified as 1 star because the customer experienced a complete failure of service. Despite the restaurant not being busy, the customer waited over 15 minutes and was completely ignored, forcing them to walk out without placing an order. The language used is extremely hostile and negative ('I hope you guys shut down very soon!'), indicating maximal dissatisfaction and a completely failed customer experience."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "This review is classified as 1 star because the customer experienced a complete failure of service. Despite the restaurant not being busy, the customer waited over 15 minutes and was completely ignored, forcing them to walk out without placing an order. The language used is extremely hostile and negative ('I hope you guys shut down very soon!'), indicating maximal dissatisfaction and a completely failed customer experience."
+    }
+  ],
+  "evaluation_metrics": {
+    "accuracy": 0.5,
+    "macro_f1": 0.13333333333333333,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "classification_report": {
+      "1-star": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 1.0
+      },
+      "2-star": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "3-star": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "4-star": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "5-star": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.5,
+      "macro avg": {
+        "precision": 0.1,
+        "recall": 0.2,
+        "f1-score": 0.13333333333333333,
+        "support": 2.0
+      },
+      "weighted avg": {
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1-score": 0.3333333333333333,
+        "support": 2.0
+      }
+    }
+  },
+  "json_compliance": {
+    "total_responses": 2,
+    "valid_json_count": 2,
+    "compliance_rate": 1.0,
+    "parsing_errors": [],
+    "error_count": 0
+  },
+  "error_analysis": {
+    "summary": {
+      "total_responses": 2,
+      "json_compliance_rate": 0.0,
+      "prediction_accuracy": 0.5,
+      "reasoning_consistency_rate": null
+    },
+    "json_errors": {
+      "total_responses": 2,
+      "valid_json": 0,
+      "invalid_json": 2,
+      "error_patterns": {
+        "other": [
+          {
+            "index": 0,
+            "error": "Expecting value: line 1 column 1 (char 0)",
+            "response": "```json\n{\n  \"stars\": 1,\n  \"explanation\": \"The review is overwhelmingly negative and explicitly state..."
+          },
+          {
+            "index": 1,
+            "error": "Expecting value: line 1 column 1 (char 0)",
+            "response": "```json\n{\n  \"stars\": 1,\n  \"explanation\": \"This review is classified as 1 star because the customer e..."
+          }
+        ]
+      },
+      "error_categories": {
+        "other": 2
+      },
+      "sample_errors": [
+        {
+          "index": 0,
+          "error": "Expecting value: line 1 column 1 (char 0)",
+          "category": "other",
+          "response_preview": "```json\n{\n  \"stars\": 1,\n  \"explanation\": \"The review is overwhelmingly negative and explicitly states that the dealership failed to be competitive on the three most important factors in a car purchase..."
+        },
+        {
+          "index": 1,
+          "error": "Expecting value: line 1 column 1 (char 0)",
+          "category": "other",
+          "response_preview": "```json\n{\n  \"stars\": 1,\n  \"explanation\": \"This review is classified as 1 star because the customer experienced a complete failure of service. Despite the restaurant not being busy, the customer waited..."
+        }
+      ],
+      "compliance_rate": 0.0,
+      "json_compliance_rate": 0.0,
+      "error_rate": 1.0
+    },
+    "prediction_errors": {
+      "total_predictions": 2,
+      "correct_predictions": 1,
+      "incorrect_predictions": 1,
+      "accuracy": 0.5,
+      "error_types": {
+        "underestimate": 1
+      },
+      "error_magnitudes": {
+        "mean": 1.0,
+        "max": 1,
+        "distribution": {
+          "1": 1
+        }
+      },
+      "severe_errors": [],
+      "sample_errors": [
+        {
+          "predicted": 1,
+          "actual": 2,
+          "review_text": "After visiting Earnhardt Lexus looking at the ES300h but not really getting serious I went to Bell Lexus thinking they would have a better selection. They didn't but I took a test drive anyway. \\nAfter a short test drive we sat down to go over the numbers. I was unimpressed with the negotiations. Although they were polite, they seemed relatively dysfunctional. Earnhardt had mentioned incentive financing which oddly the Bell Lexus folks couldn't or wouldn't match.\\nI went back to Earnhardt and got the car I wanted at a better price, with the financing Bell didn't (wouldn't) offer, and a better deal on my trade-in. \\nTo summarize, Bell Lexus was not really competitive on price, financing, or trade-in, but other than that they were OK.",
+          "explanation": "The review is overwhelmingly negative and explicitly states that the dealership failed to be competitive on the three most important factors in a car purchase: price, financing, and trade-in value. The reviewer ultimately purchased the vehicle from a competitor (Earnhardt) who offered a better deal on all counts. The process was described as 'dysfunctional,' and the final summary is highly sarcastic, indicating severe dissatisfaction. A 1-star rating is appropriate because the dealership failed in its core function and actively lost the customer due to poor performance and non-competitive offers.",
+          "error_magnitude": 1,
+          "error_type": "underestimate"
+        }
+      ],
+      "errors_by_true_rating": {
+        "2": 1
+      },
+      "errors_by_predicted_rating": {
+        "1": 1
+      }
+    },
+    "reasoning_errors": null,
+    "recommendations": [
+      "High JSON error rate detected. Consider improving prompt clarity and examples.",
+      "Most common JSON error: other. Focus on addressing this pattern.",
+      "Low prediction accuracy detected. Consider few-shot prompting or prompt refinement.",
+      "Model tends to underestimate ratings. Consider adjusting prompt to be more positive."
+    ]
+  },
+  "cache_stats": {
+    "cache_hits": 4,
+    "cache_misses": 4,
+    "hit_rate_percent": 50.0,
+    "total_requests": 8,
+    "cache_enabled": true
+  },
+  "execution_time": 9.156077,
+  "timestamp": "2025-10-08T01:06:10.360924"
+}
