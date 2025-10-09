@@ -99,8 +99,15 @@ class ErrorAnalyzer:
         
         for i, response in enumerate(responses):
             try:
-                json.loads(response)
-                error_analysis['valid_json'] += 1
+                # Use the same JSON extraction logic as the response parser
+                from ..prompts.response_parser import ResponseParser
+                parser = ResponseParser()
+                extracted_json = parser.extract_json_from_response(response)
+                if extracted_json:
+                    json.loads(extracted_json)
+                    error_analysis['valid_json'] += 1
+                else:
+                    raise json.JSONDecodeError("No JSON found", response, 0)
             except json.JSONDecodeError as e:
                 error_analysis['invalid_json'] += 1
                 

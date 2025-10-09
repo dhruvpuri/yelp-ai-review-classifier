@@ -1,6 +1,6 @@
 """
 LLM Judge for qualitative evaluation of multi-objective outputs.
-Uses Google Gemini to evaluate faithfulness and actionability of business responses.
+Uses Qwen3-8B to evaluate faithfulness and actionability of business responses.
 """
 
 import json
@@ -40,7 +40,7 @@ class LLMJudge:
         Initialize LLM Judge.
         
         Args:
-            gemini_client: Instance of GeminiClient for API calls
+            gemini_client: Instance of AI client for API calls
         """
         self.gemini_client = gemini_client
         self.criteria = JudgmentCriteria(
@@ -109,13 +109,13 @@ Scores should be integers from 1-5, where:
             JudgmentResult with scores and explanation
         """
         if not self.gemini_client:
-            logger.warning("No Gemini client provided, returning mock evaluation")
+            logger.warning("No AI client provided, returning mock evaluation")
             return self._create_mock_judgment()
         
         try:
             prompt = self.create_judgment_prompt(review_text, business_response, key_point)
             
-            # Get response from Gemini (await the async call)
+            # Get response from AI model (await the async call)
             response = await self.gemini_client.generate_response(prompt, use_cache=True)
             raw_response = response.raw_response if hasattr(response, 'raw_response') else str(response)
             
@@ -221,7 +221,7 @@ Scores should be integers from 1-5, where:
             professionalism_score=3.0,
             empathy_score=3.0,
             overall_score=3.0,
-            explanation="Mock evaluation - no Gemini client provided",
+            explanation="Mock evaluation - no AI client provided",
             raw_response="Mock response"
         )
     

@@ -1,0 +1,4 @@
+perturbation_type,experiment_name,sample_size,accuracy,macro_f1,json_compliance,baseline_accuracy,robustness_score,notes
+typos,final_test_fixed_adversarial_typos,3,0.6667,0.4,1.0,0.6667,1.0,Robust to typos - maintained performance
+sarcasm,final_test_fixed_adversarial_sarcasm,3,0.6667,0.4,1.0,0.6667,1.0,Robust to sarcasm - maintained performance
+negation,final_test_fixed_adversarial_negation,3,0.6667,0.4,1.0,0.6667,1.0,Robust to negation - maintained performance

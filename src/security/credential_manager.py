@@ -36,7 +36,7 @@ class SecurityManager:
         """
         self.env_file = env_file
         self._sensitive_patterns = [
-            r'AIza[0-9A-Za-z\-_]{35}',  # Google API key pattern
+            r'AIza[0-9A-Za-z\-_]{35}',  # Legacy API key pattern
             r'sk-[a-zA-Z0-9]{48}',      # OpenAI API key pattern
             r'[A-Za-z0-9]{32,}',        # Generic long alphanumeric strings
         ]
@@ -62,7 +62,7 @@ class SecurityManager:
         # Get required API key
         api_key = os.getenv('GEMINI_API_KEY')
         if not api_key:
-            raise ValueError("GEMINI_API_KEY not found in environment variables")
+            raise ValueError("API key not found in environment variables")
             
         # Load optional configuration with defaults
         credentials = APICredentials(
@@ -95,11 +95,11 @@ class SecurityManager:
         Returns:
             True if credentials appear valid, False otherwise
         """
-        # Validate Gemini API key format
+        # Validate API key format
         if not credentials.gemini_api_key:
             return False
             
-        # Check if it matches expected Google API key pattern
+        # Check if it matches expected API key pattern
         if not re.match(r'AIza[0-9A-Za-z\-_]{35}', credentials.gemini_api_key):
             return False
             

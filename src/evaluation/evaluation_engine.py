@@ -33,7 +33,7 @@ class EvaluationEngine:
         Initialize the evaluation engine.
         
         Args:
-            gemini_client: Optional Gemini client for LLM judge evaluation
+            gemini_client: Optional AI client for LLM judge evaluation
         """
         self.metrics_calculator = MetricsCalculator()
         self.llm_judge = LLMJudge(gemini_client)
@@ -45,17 +45,38 @@ class EvaluationEngine:
                                       raw_responses: List[str], review_texts: List[str] = None,
                                       explanations: List[str] = None) -> EvaluationResult:
         """
-        Comprehensive evaluation of classification results.
+        Comprehensive evaluation of AI classification results with detailed analysis.
+        
+        This is the main evaluation function that takes AI predictions and compares them
+        to human labels to determine how well the AI performed. It goes beyond simple
+        accuracy to provide detailed analysis for system improvement.
+        
+        The evaluation process:
+        1. Calculate core metrics (accuracy, F1 score, confusion matrix)
+        2. Analyze JSON compliance (did AI follow the required format?)
+        3. Categorize prediction errors (which types of reviews are hardest?)
+        4. Analyze JSON parsing errors (formatting issues, missing fields)
+        5. Generate comprehensive error report with recommendations
+        6. Return structured results for reporting and analysis
+        
+        This helps answer questions like:
+        - How accurate is the AI overall?
+        - Which star ratings are hardest to predict?
+        - What types of reviews cause the most errors?
+        - Are there systematic issues with AI responses?
         
         Args:
-            predictions: List of predicted star ratings
-            labels: List of ground truth star ratings
-            raw_responses: List of raw model response strings
-            review_texts: Optional list of review texts for error analysis
-            explanations: Optional list of model explanations
+            predictions: List of AI-predicted star ratings (1-5)
+            labels: List of human-labeled star ratings (1-5) from dataset
+            raw_responses: List of raw AI response strings for format analysis
+            review_texts: Optional list of original review texts for error pattern analysis
+            explanations: Optional list of AI explanations for reasoning analysis
             
         Returns:
-            EvaluationResult with all computed metrics and analyses
+            EvaluationResult containing:
+            - metrics: Accuracy, F1, confusion matrix, classification report
+            - json_compliance: Format compliance rate and error details
+            - error_analysis: Categorized errors with examples and recommendations
         """
         logger.info(f"Starting comprehensive evaluation of {len(predictions)} predictions")
         

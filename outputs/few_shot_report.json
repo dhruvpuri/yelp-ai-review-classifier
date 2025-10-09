@@ -1,0 +1,772 @@
+{
+  "config": {
+    "experiment_name": "orchestrated_experiment_few_shot",
+    "dataset_name": "yelp_review_full",
+    "dataset_split": "test",
+    "sample_size": 20,
+    "prompt_type": "few_shot",
+    "prompt_version": "1.0",
+    "model_name": "gemini-flash-latest",
+    "model_parameters": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 40,
+      "max_output_tokens": 2048
+    },
+    "batch_size": 10,
+    "max_concurrent_requests": 5,
+    "random_seed": 42,
+    "use_cache": true,
+    "few_shot_examples": [
+      {
+        "review": "Amazing food and incredible service! Best restaurant ever!",
+        "stars": 5,
+        "explanation": "Extremely positive review with superlatives."
+      },
+      {
+        "review": "Good food, friendly staff. Would recommend.",
+        "stars": 4,
+        "explanation": "Positive review with clear recommendation."
+      },
+      {
+        "review": "Average experience. Food was okay, nothing special.",
+        "stars": 3,
+        "explanation": "Neutral review with mixed but average sentiment."
+      },
+      {
+        "review": "Poor service and mediocre food. Disappointed.",
+        "stars": 2,
+        "explanation": "Negative review with specific complaints."
+      },
+      {
+        "review": "Terrible experience. Food was cold and service was rude.",
+        "stars": 1,
+        "explanation": "Very negative review with multiple serious issues."
+      }
+    ]
+  },
+  "experiment_id": 127,
+  "dataset_metadata": {
+    "dataset_name": "yelp_review_full",
+    "split": "test",
+    "original_size": 50000,
+    "final_size": 20,
+    "processing_steps": [
+      "text_preprocessing",
+      "length_filtering",
+      "subsampling"
+    ],
+    "sampling_info": {
+      "sample_size": 20,
+      "original_size": 50000,
+      "stratified": true,
+      "seed": 42
+    },
+    "provenance_record": {
+      "dataset_name": "yelp_review_full",
+      "split": "test",
+      "hash": "7962aef79a52ea57b3721fcf1d634db950fecc029be242d8673dff465296312e",
+      "timestamp": "2025-10-09T19:33:26.807541",
+      "num_samples": 20,
+      "columns": [
+        "text",
+        "stars",
+        "original_label",
+        "text_length",
+        "is_valid_length"
+      ],
+      "preprocessing_steps": [
+        "text_preprocessing",
+        "length_filtering",
+        "subsampling"
+      ],
+      "sampling_info": {
+        "sample_size": 20,
+        "original_size": 50000,
+        "stratified": true,
+        "seed": 42
+      },
+      "features": "{'text': Value('string'), 'stars': Value('int64'), 'original_label': Value('int64'), 'text_length': Value('int64'), 'is_valid_length': Value('bool')}",
+      "class_distribution": {
+        "1": 3,
+        "4": 4,
+        "5": 5,
+        "3": 4,
+        "2": 4
+      }
+    },
+    "validation_results": {
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "sample_count": 20,
+      "columns": [
+        "text",
+        "stars",
+        "original_label",
+        "text_length",
+        "is_valid_length"
+      ]
+    },
+    "text_statistics": {
+      "count": 20,
+      "min_length": 90,
+      "max_length": 1257,
+      "mean_length": 626.9,
+      "median_length": 711,
+      "q25_length": 335,
+      "q75_length": 892,
+      "valid_length_count": 20,
+      "valid_length_percentage": 100.0
+    },
+    "sample_statistics": {
+      "total_samples": 20,
+      "columns": [
+        "text",
+        "stars",
+        "original_label",
+        "text_length",
+        "is_valid_length"
+      ],
+      "class_distribution": {
+        "1": 3,
+        "4": 4,
+        "5": 5,
+        "3": 4,
+        "2": 4
+      },
+      "num_classes": 5,
+      "min_class_size": 3,
+      "max_class_size": 5,
+      "balance_ratio": 0.6
+    }
+  },
+  "model_info": {
+    "model_name": "gemini-flash-latest",
+    "display_name": "Qwen3-8B (Gemini Replacement)",
+    "description": "Qwen3-8B model replacing Gemini with superior performance",
+    "version": "qwen3-8b-optimized",
+    "input_token_limit": 32768,
+    "output_token_limit": 2048,
+    "supported_generation_methods": [
+      "generateContent"
+    ],
+    "temperature_range": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "top_p_range": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "top_k_range": {
+      "min": 1,
+      "max": 100
+    },
+    "retrieved_at": "2025-10-09T19:33:27.031353",
+    "local_deployment": true,
+    "cost_per_request": 0.0
+  },
+  "responses": [
+    {
+      "response_id": 974,
+      "review_text": "2/2/11- Talk about going downhill! Dunno know if it is a new mgr or what but when I get a roll with my salad and the bottom half is covered in black mold...EEK! \\n\\nThis little stuck-in-the-seventies place is the restaurant at the Belair Golf Course off of Bell Rd. Its really somewhat of a hidden gem though if you're looking for regular ol' American food. Its quiet, has a lovely view of the lake, peaceful, good service and above average food. The breakfast is especially good with the chicken fried steak being my personal favorite. Its actually real steak not some pre-breaded b.s. I like the club sandwich for lunch- generous amounts of meat, fresh lettuce & tomato, hot fries- how can you go wrong? My only reason for not giving it another star would be the decor. Its perfectly fine, I guess. It's clean. Its just so seventies. But, hey, go there to relax with friends, get a drink from the bar and soak up the seventies charm.",
+      "ground_truth_stars": 1,
+      "predicted_stars": 4,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 4, \"explanation\": \"Positive review with specific praise for food and service, but mentions some negative aspects like decor.\" }",
+      "parsed_json": {
+        "stars": 4,
+        "explanation": "Positive review with specific praise for food and service, but mentions some negative aspects like decor."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Positive review with specific praise for food and service, but mentions some negative aspects like decor."
+    },
+    {
+      "response_id": 975,
+      "review_text": "Went to AZ with my baby over the weekend. :) He had to stop by his home office so I chilled at the library while he went to work. When he was done, he texted and said, \\\"Be there in 20 with food.\\\" I was sooooooo excited because I know that my boo don't mess around when it comes to food. ;-) Actually what ended up happening was, we went together to get the food and yeah it wasn't ready when we got there but I know why. The gentleman behind the counter had cooked everything FRESH. I'm originally from L.A. so hole in wall places like Mim's are what I look for. Loved the bacon cheeseburger and fries. There's nothin better than a \\\"house\\\" burger y'all. LoL. Next time, I'm gone try the catfish... :) Oh and the outside of the place looks sketchy but don't let that fool ya. Again, I'm from L.A. so sketchy neighborhoods etc don't bother me. The food is yum :-D Try it. :-)",
+      "ground_truth_stars": 4,
+      "predicted_stars": 4,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 4, \"explanation\": \"Positive review with specific praise for the food and overall experience.\" }",
+      "parsed_json": {
+        "stars": 4,
+        "explanation": "Positive review with specific praise for the food and overall experience."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Positive review with specific praise for the food and overall experience."
+    },
+    {
+      "response_id": 976,
+      "review_text": "Who doesn't like a country style breakfast? I'm such a fan of Cracker Barrel and I forget that I work right up the street from it (probably a good thing). My buddy and I were craving breakfast for lunch once again. I think we're on some unspoken quest for the perfect breakfast for lunch place. \\n\\nI am so glad we headed to Cracker Barrel today. I had \\\"Mama's french toast breakfast\\\". It should be called \\\"Mama's stuff you full because she knows damn well you ain't been eatin' right without her there platter\\\". It came with 4 slices of sourdough french toast, 2 eggs, your choice of bacon or sausage (I chose sausage), and of course I had to order a small side of the hash brown casserole. Of course. I washed all the artery clogging goodness with a large OJ. YUM. Everything came out hot and fresh and with maple syrup. Real maple syrup, y'all! My lunch buddy had the country breakfast that came with eggs, bacon, biscuits and gravy, and grits! We were both so happy we were giggling like little kids in between bites of the great breakfast. For about the same price of another competitor's breakfast platter, we got a fresh baked, hot off the griddle and huge breakfast. I think we've decided that this is a favorite from now on! \\n....or have we???",
+      "ground_truth_stars": 4,
+      "predicted_stars": 5,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 5, \"explanation\": \"Extremely positive review with detailed praise and enthusiasm.\" }",
+      "parsed_json": {
+        "stars": 5,
+        "explanation": "Extremely positive review with detailed praise and enthusiasm."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Extremely positive review with detailed praise and enthusiasm."
+    },
+    {
+      "response_id": 977,
+      "review_text": "Lobster pot stickers, divine Butterfish, seared Ahi , chocolate lava cake all to die for!!",
+      "ground_truth_stars": 5,
+      "predicted_stars": 5,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 5, \"explanation\": \"Extremely positive review with superlatives and enthusiastic language.\" }",
+      "parsed_json": {
+        "stars": 5,
+        "explanation": "Extremely positive review with superlatives and enthusiastic language."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Extremely positive review with superlatives and enthusiastic language."
+    },
+    {
+      "response_id": 978,
+      "review_text": "You order at the counter here, & when your order is ready you take it to your choice of several quaint little dining rooms, or the mostly enclosed, covered patio.\\n\\nI ordered the #C Weekday Lunch Combo, which brought out a shredded beef taco, a cheese enchilada, a green burrito, beans & rice, plus a side of chips, sold separately.\\n\\nThere were no booths, the portions of food were smallish, served on picnic plates, & the chips were very ordinary. SO, 2-Stars & we're out of here, right? ...Well, not so fast!\\n\\nThe excellent salsa helped the chips along, & what you get along with the modest meal size is a reasonable price ($5.95 + .50 for the chips). Oh, & the taste of the food overall was TERRIFIC! That's one thing, isn't it? :-))",
+      "ground_truth_stars": 3,
+      "predicted_stars": 4,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 4, \"explanation\": \"Mixed review with both negative and positive elements, but overall favorable.\" }",
+      "parsed_json": {
+        "stars": 4,
+        "explanation": "Mixed review with both negative and positive elements, but overall favorable."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Mixed review with both negative and positive elements, but overall favorable."
+    },
+    {
+      "response_id": 979,
+      "review_text": "I'm sleepy so this will be short and concise. Had the garlic mushroom omelet. It was delicious! Nice patio to sit and eat breakfast. Will definitely be back!.",
+      "ground_truth_stars": 4,
+      "predicted_stars": 5,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 5, \"explanation\": \"Very positive review with specific praise and indication of returning.\" }",
+      "parsed_json": {
+        "stars": 5,
+        "explanation": "Very positive review with specific praise and indication of returning."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Very positive review with specific praise and indication of returning."
+    },
+    {
+      "response_id": 980,
+      "review_text": "I ordered the spicy shrimp whichis noted as very spicy. It was so NOT spicy and NOT flavorful. However I had a nice time inspite of the food.....",
+      "ground_truth_stars": 2,
+      "predicted_stars": 2,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 2, \"explanation\": \"Negative review with specific complaints about the food quality.\" }",
+      "parsed_json": {
+        "stars": 2,
+        "explanation": "Negative review with specific complaints about the food quality."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Negative review with specific complaints about the food quality."
+    },
+    {
+      "response_id": 981,
+      "review_text": "I went there last week it wasn't even busy I waited 15 plus min and no one came to take my order! I had to walk out of this joint It should be ashamed to be have a location on old town and piss people off and run their business like an amateur little kids! I hope you guys shut down very soon!",
+      "ground_truth_stars": 1,
+      "predicted_stars": 1,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 1, \"explanation\": \"Very negative review with multiple serious issues.\" }",
+      "parsed_json": {
+        "stars": 1,
+        "explanation": "Very negative review with multiple serious issues."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Very negative review with multiple serious issues."
+    },
+    {
+      "response_id": 982,
+      "review_text": "At this Taco Bell it takes two people to mop the floor. One to mop and the other to watch; she must be training. In general, I avoid this one because the kids that work here spend more time socializing with each other than paying attention to the job they are getting paid for.",
+      "ground_truth_stars": 2,
+      "predicted_stars": 1,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 1, \"explanation\": \"Very negative review highlighting poor service and unprofessional behavior.\" }",
+      "parsed_json": {
+        "stars": 1,
+        "explanation": "Very negative review highlighting poor service and unprofessional behavior."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Very negative review highlighting poor service and unprofessional behavior."
+    },
+    {
+      "response_id": 983,
+      "review_text": "Pita anyone? \\n\\nSurprisingly good food really. I love their super mega sampler appetizer!!! With a table of 8 we were still nibbling politely as our food arrived. With a table of 4 it almost could have been dinner. \\n\\nAnd everything is good and you can read other reviews about the valley locations to hear about the huge platters of food, the friendly service, the fun presentation and how cute the place is decorated. Here's what you need to know - CHEESECAKE.\\n\\nOh yes. I said it. Cheesecake. So we got a tip from our server that it's this super secret recipe that their head Chef only makes and then send it over to all locations to sell. It's been in his family for years and it's won all kinds of awards. How could we not try it?\\n\\nOh my freaking goodness. It is the bestest cheesecake ever. SO good. Skip all the great Greek deserts, and get the cheesecake. You'll be glad you did.",
+      "ground_truth_stars": 4,
+      "predicted_stars": 5,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 5, \"explanation\": \"Extremely positive review with enthusiastic praise and specific highlights.\" }",
+      "parsed_json": {
+        "stars": 5,
+        "explanation": "Extremely positive review with enthusiastic praise and specific highlights."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Extremely positive review with enthusiastic praise and specific highlights."
+    },
+    {
+      "response_id": 984,
+      "review_text": "This is the place that first started serving fried Oreos and Twinkies in Las Vegas. This is also the place that has scantily clad women in front handing out beads. This is a slot machine only type of casino that we walked in and out of because it smelled of the same skanky oil it smelled like when I was last here about 3.5 years ago.",
+      "ground_truth_stars": 2,
+      "predicted_stars": 1,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 1, \"explanation\": \"Very negative review with strong criticism and specific complaints.\" }",
+      "parsed_json": {
+        "stars": 1,
+        "explanation": "Very negative review with strong criticism and specific complaints."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Very negative review with strong criticism and specific complaints."
+    },
+    {
+      "response_id": 985,
+      "review_text": "went to Frys tonight to pickup some groceries and thought I would try their new semi-automated deli pickup service. filled out the necessary request and received a receipt saying that my deli would be ready after 7:21 pm. Great\\nWent back to the deli at 7:31pm and my order was not there, Inquired to the person behind the counter on where my order was. He glanced towards the receipt machine and there was my order. Asked what happened and his excuse was that he was not here, ok you are now....ridiculous. If you're going to add an automated service make sure it works, maybe you should consider adding an audible alarm so people know that an order needs to be filled (since you have many people rotating in and out of the area)\\nI just told him to forget it and went to checkout.",
+      "ground_truth_stars": 2,
+      "predicted_stars": 1,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 1, \"explanation\": \"Very negative review with specific complaints about service issues and poor customer experience.\" }",
+      "parsed_json": {
+        "stars": 1,
+        "explanation": "Very negative review with specific complaints about service issues and poor customer experience."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Very negative review with specific complaints about service issues and poor customer experience."
+    },
+    {
+      "response_id": 986,
+      "review_text": "So, I just read some of the other reviews and YIKES! I mean, I know we Madisonians LOVE all things local but since when did \\\"chain restaurant\\\" automatically come to equal \\\"terrible, horrible crap\\\"? Being from Madison, I'm a huge supporter of local restaurants but why look down on a small company just because they're growing? I did a little research and Claddagh only has 15 pubs & they're all in the Midwest. And unlike most \\\"Irish\\\" pubs in the states, they're are actually owned and operated by Irish people. \\n\\nAs for the food, it's great. They have hands down THE BEST Fish & Chips in town and their burgers are great! They also have some fusion dishes on the menu that are pretty tasty. I tried a bit of the Chicken Curry dish my sister got last time we were there and loving Indian food, I was a little skeptical of an Irish curry but it was delicious. I got the BBQ Chicken Burger which was awesome.\\n\\nI'd say that more than anything though, the best thing about Claddagh is their Happy Hour! My Bud Light was $1 if that tells you anything.\\n\\nAnd they DO have Spotted Cow so I'm not sure if the keg was just tapped when \\\"Aaron B.\\\" went but they had it when we were there:)\\n\\nOh, and their patio is dog-friendly which is nice too.",
+      "ground_truth_stars": 5,
+      "predicted_stars": 5,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 5, \"explanation\": \"Positive review with specific praise for food quality, Happy Hour, and atmosphere.\" }",
+      "parsed_json": {
+        "stars": 5,
+        "explanation": "Positive review with specific praise for food quality, Happy Hour, and atmosphere."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Positive review with specific praise for food quality, Happy Hour, and atmosphere."
+    },
+    {
+      "response_id": 987,
+      "review_text": "This is one of the worst Burlesque shows (if that's what you call it!) my friends and I have ever seen. \\n\\nIt doesn't fit in the Burlesque theme at all, the choreography coach needs to get these ladies on the same page, the music and screen play is way too much, dancers are very cheesy and short. \\n\\nThe comedian in the middle of the show said one funny joke! The crowd said it all there was no laughter for the comedian and very little clapping for the dancers. One guy actually left the show and another fell asleep!!!!\\n\\nThe ladies are not very attractive unless you are into super skinny, no boobs kind of dancers. They pulled a gentleman on stage towards the end and were dancing for him but, they didn't even touch him it was super cheezy and don't let the reviews of the champange glass fool you! \\n\\nWe also ordered a soda and a juice, of course to add our own liqour and the wanted $12 for the drinks.\\n\\nThis show wasn't even worth the half price that we paid for it!!! Let anyone you know going to Vegas NOT to waste their money on this show or their time.",
+      "ground_truth_stars": 1,
+      "predicted_stars": 1,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 1, \"explanation\": \"Very negative review with multiple serious issues and strong dissatisfaction.\" }",
+      "parsed_json": {
+        "stars": 1,
+        "explanation": "Very negative review with multiple serious issues and strong dissatisfaction."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Very negative review with multiple serious issues and strong dissatisfaction."
+    },
+    {
+      "response_id": 988,
+      "review_text": "My wife and I order from here every now and then when we're in the mood for chinese. I haven't noticed a difference in quality from here to China-a-go-go, or even New York Chinese in Summerlin. Maybe I'm not as much of a Chinese Food Connoisseur as I thought I was after reading other people's reviews, but it's close to our house and decently priced. Nice food portions too, so we always have left overs, which I think is a plus.",
+      "ground_truth_stars": 3,
+      "predicted_stars": 4,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 4, \"explanation\": \"Positive review with mention of good value, decent quality, and convenience.\" }",
+      "parsed_json": {
+        "stars": 4,
+        "explanation": "Positive review with mention of good value, decent quality, and convenience."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Positive review with mention of good value, decent quality, and convenience."
+    },
+    {
+      "response_id": 989,
+      "review_text": "Great food and friendly service. I ordered the chicken pita w tzatziki and Greek fries and it was SOOO good!! The Greek fries came in a large bowl and could have fed the family. The herbs on the fries were delicious! We were there on Mother's Day and the owner, I believe, have the mom's a complimentary piece of baklava which my daughter devoured.",
+      "ground_truth_stars": 5,
+      "predicted_stars": 5,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 5, \"explanation\": \"Extremely positive review with superlatives and detailed praise.\" }",
+      "parsed_json": {
+        "stars": 5,
+        "explanation": "Extremely positive review with superlatives and detailed praise."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Extremely positive review with superlatives and detailed praise."
+    },
+    {
+      "response_id": 990,
+      "review_text": "The ambiance and layout of the place is great. Get there early on Sundays to avoid long lines. While it was a decent size buffet it certainly is not the biggest. The stations are well organized and a good amount of selections. One drawback is the omelette station at the dessert station. The small dishes looks good for presentation but not very practical. Many of the small plates are too hot to grab. The mini pancakes are great but not necessary to have it on small places. Grabbing just two small plates would fill your plate. Get rid of the mini-plate idea. The french toast was the was excellent next to the red velvet mini pancakes. I was disappointed on a dismal fruit bar. A mixed berry dish was about it. The meat selection was excellent. The dessert selection was very average. Overall this place is okay for a $39.00 breakfast buffet there are many places with more selections.",
+      "ground_truth_stars": 3,
+      "predicted_stars": 3,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 3, \"explanation\": \"Mixed review with both positive and negative comments about the food and service.\" }",
+      "parsed_json": {
+        "stars": 3,
+        "explanation": "Mixed review with both positive and negative comments about the food and service."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Mixed review with both positive and negative comments about the food and service."
+    },
+    {
+      "response_id": 991,
+      "review_text": "The food, the ambience, and the service is amazing! We had been here once before, but we sat at a booth, so we felt like a second experience was needed before I wrote a review because we wanted to try something different this time around by sitting at the Hibachi tables. Just like the first experience, our second time here was just as amazing! Everyone is so friendly, our server was incredibly helpful by giving great suggestions and answering all of our questions, our chef was so entertaining, and the manager was very kind. We enjoyed the Hibachi table just as much as we enjoyed dining the first time we were here. We left happy and completely stuffed. We will definitely be back again! :)",
+      "ground_truth_stars": 5,
+      "predicted_stars": 5,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 5, \"explanation\": \"Extremely positive review with superlatives and detailed praise.\" }",
+      "parsed_json": {
+        "stars": 5,
+        "explanation": "Extremely positive review with superlatives and detailed praise."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Extremely positive review with superlatives and detailed praise."
+    },
+    {
+      "response_id": 992,
+      "review_text": "Tupelo Honey was almost amazing. Their menu is traditional southern with a lot of veggie options and lots and lots of cheese.\\n\\nCocktails were a stiff pour- bonus pimento cheese stuffed olives in the dirty martini.\\n\\nThe little good details: Each person gets a fresh biscuit and pickled okra.\\n\\nThe missed details: \\n\\n-No butter was brought with our biscuits then our waitress disappeared.\\n\\n-Dinner was served. Someone at my table ordered fries, no ketchup was presented.\\n\\n-Had to ask for straws, three waters were delivered for four people, had to ask for refills......\\n\\nI sound like an old grumpy woman. Really its the little things and the food wasn't too die for enough to forgive the little ills.",
+      "ground_truth_stars": 3,
+      "predicted_stars": 3,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 3, \"explanation\": \"Mixed review with both positive and negative aspects.\" }",
+      "parsed_json": {
+        "stars": 3,
+        "explanation": "Mixed review with both positive and negative aspects."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Mixed review with both positive and negative aspects."
+    },
+    {
+      "response_id": 993,
+      "review_text": "Pineapple Park is our new go to spot when looking for dessert. Everything we have tried here has been fantastic. More recently we opted for something without pineapple and got the bananas foster sundae. It did not fail to impress and is a new favorite. Service is always fast and friendly. I just wish the owner would put one a little closer to our side of town.",
+      "ground_truth_stars": 5,
+      "predicted_stars": 5,
+      "raw_response": "<think>\n\n</think>\n\n{ \"stars\": 5, \"explanation\": \"Extremely positive review with superlatives and specific praise.\" }",
+      "parsed_json": {
+        "stars": 5,
+        "explanation": "Extremely positive review with superlatives and specific praise."
+      },
+      "is_valid_json": true,
+      "is_valid_format": true,
+      "error_category": null,
+      "error_message": "",
+      "processing_time": 0.0,
+      "from_cache": true,
+      "explanation": "Extremely positive review with superlatives and specific praise."
+    }
+  ],
+  "evaluation_metrics": {
+    "accuracy": 0.55,
+    "macro_f1": 0.5171794871794873,
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5
+      ]
+    ],
+    "classification_report": {
+      "1-star": {
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.5,
+        "support": 3.0
+      },
+      "2-star": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1-score": 0.4,
+        "support": 4.0
+      },
+      "3-star": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "4-star": {
+        "precision": 0.25,
+        "recall": 0.25,
+        "f1-score": 0.25,
+        "support": 4.0
+      },
+      "5-star": {
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1-score": 0.7692307692307693,
+        "support": 5.0
+      },
+      "accuracy": 0.55,
+      "macro avg": {
+        "precision": 0.655,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5171794871794873,
+        "support": 20.0
+      },
+      "weighted avg": {
+        "precision": 0.66625,
+        "recall": 0.55,
+        "f1-score": 0.5306410256410257,
+        "support": 20.0
+      }
+    }
+  },
+  "json_compliance": {
+    "total_responses": 20,
+    "valid_json_count": 20,
+    "compliance_rate": 1.0,
+    "parsing_errors": [],
+    "error_count": 0
+  },
+  "error_analysis": {
+    "summary": {
+      "total_responses": 20,
+      "json_compliance_rate": 1.0,
+      "prediction_accuracy": 0.55,
+      "reasoning_consistency_rate": null
+    },
+    "json_errors": {
+      "total_responses": 20,
+      "valid_json": 20,
+      "invalid_json": 0,
+      "error_patterns": {},
+      "error_categories": {},
+      "sample_errors": [],
+      "compliance_rate": 1.0,
+      "json_compliance_rate": 1.0,
+      "error_rate": 0.0
+    },
+    "prediction_errors": {
+      "total_predictions": 20,
+      "correct_predictions": 11,
+      "incorrect_predictions": 9,
+      "accuracy": 0.55,
+      "error_types": {
+        "overestimate": 6,
+        "underestimate": 3
+      },
+      "error_magnitudes": {
+        "mean": 1.2222222222222223,
+        "max": 3,
+        "distribution": {
+          "3": 1,
+          "1": 8
+        }
+      },
+      "severe_errors": [
+        {
+          "predicted": 4,
+          "actual": 1,
+          "review_text": "2/2/11- Talk about going downhill! Dunno know if it is a new mgr or what but when I get a roll with my salad and the bottom half is covered in black mold...EEK! \\n\\nThis little stuck-in-the-seventies place is the restaurant at the Belair Golf Course off of Bell Rd. Its really somewhat of a hidden gem though if you're looking for regular ol' American food. Its quiet, has a lovely view of the lake, peaceful, good service and above average food. The breakfast is especially good with the chicken fried steak being my personal favorite. Its actually real steak not some pre-breaded b.s. I like the club sandwich for lunch- generous amounts of meat, fresh lettuce & tomato, hot fries- how can you go wrong? My only reason for not giving it another star would be the decor. Its perfectly fine, I guess. It's clean. Its just so seventies. But, hey, go there to relax with friends, get a drink from the bar and soak up the seventies charm.",
+          "explanation": "Positive review with specific praise for food and service, but mentions some negative aspects like decor.",
+          "error_magnitude": 3,
+          "error_type": "overestimate"
+        }
+      ],
+      "sample_errors": [
+        {
+          "predicted": 4,
+          "actual": 1,
+          "review_text": "2/2/11- Talk about going downhill! Dunno know if it is a new mgr or what but when I get a roll with my salad and the bottom half is covered in black mold...EEK! \\n\\nThis little stuck-in-the-seventies place is the restaurant at the Belair Golf Course off of Bell Rd. Its really somewhat of a hidden gem though if you're looking for regular ol' American food. Its quiet, has a lovely view of the lake, peaceful, good service and above average food. The breakfast is especially good with the chicken fried steak being my personal favorite. Its actually real steak not some pre-breaded b.s. I like the club sandwich for lunch- generous amounts of meat, fresh lettuce & tomato, hot fries- how can you go wrong? My only reason for not giving it another star would be the decor. Its perfectly fine, I guess. It's clean. Its just so seventies. But, hey, go there to relax with friends, get a drink from the bar and soak up the seventies charm.",
+          "explanation": "Positive review with specific praise for food and service, but mentions some negative aspects like decor.",
+          "error_magnitude": 3,
+          "error_type": "overestimate"
+        },
+        {
+          "predicted": 5,
+          "actual": 4,
+          "review_text": "Who doesn't like a country style breakfast? I'm such a fan of Cracker Barrel and I forget that I work right up the street from it (probably a good thing). My buddy and I were craving breakfast for lunch once again. I think we're on some unspoken quest for the perfect breakfast for lunch place. \\n\\nI am so glad we headed to Cracker Barrel today. I had \\\"Mama's french toast breakfast\\\". It should be called \\\"Mama's stuff you full because she knows damn well you ain't been eatin' right without her there platter\\\". It came with 4 slices of sourdough french toast, 2 eggs, your choice of bacon or sausage (I chose sausage), and of course I had to order a small side of the hash brown casserole. Of course. I washed all the artery clogging goodness with a large OJ. YUM. Everything came out hot and fresh and with maple syrup. Real maple syrup, y'all! My lunch buddy had the country breakfast that came with eggs, bacon, biscuits and gravy, and grits! We were both so happy we were giggling like little kids in between bites of the great breakfast. For about the same price of another competitor's breakfast platter, we got a fresh baked, hot off the griddle and huge breakfast. I think we've decided that this is a favorite from now on! \\n....or have we???",
+          "explanation": "Extremely positive review with detailed praise and enthusiasm.",
+          "error_magnitude": 1,
+          "error_type": "overestimate"
+        },
+        {
+          "predicted": 4,
+          "actual": 3,
+          "review_text": "You order at the counter here, & when your order is ready you take it to your choice of several quaint little dining rooms, or the mostly enclosed, covered patio.\\n\\nI ordered the #C Weekday Lunch Combo, which brought out a shredded beef taco, a cheese enchilada, a green burrito, beans & rice, plus a side of chips, sold separately.\\n\\nThere were no booths, the portions of food were smallish, served on picnic plates, & the chips were very ordinary. SO, 2-Stars & we're out of here, right? ...Well, not so fast!\\n\\nThe excellent salsa helped the chips along, & what you get along with the modest meal size is a reasonable price ($5.95 + .50 for the chips). Oh, & the taste of the food overall was TERRIFIC! That's one thing, isn't it? :-))",
+          "explanation": "Mixed review with both negative and positive elements, but overall favorable.",
+          "error_magnitude": 1,
+          "error_type": "overestimate"
+        },
+        {
+          "predicted": 5,
+          "actual": 4,
+          "review_text": "I'm sleepy so this will be short and concise. Had the garlic mushroom omelet. It was delicious! Nice patio to sit and eat breakfast. Will definitely be back!.",
+          "explanation": "Very positive review with specific praise and indication of returning.",
+          "error_magnitude": 1,
+          "error_type": "overestimate"
+        },
+        {
+          "predicted": 1,
+          "actual": 2,
+          "review_text": "At this Taco Bell it takes two people to mop the floor. One to mop and the other to watch; she must be training. In general, I avoid this one because the kids that work here spend more time socializing with each other than paying attention to the job they are getting paid for.",
+          "explanation": "Very negative review highlighting poor service and unprofessional behavior.",
+          "error_magnitude": 1,
+          "error_type": "underestimate"
+        },
+        {
+          "predicted": 5,
+          "actual": 4,
+          "review_text": "Pita anyone? \\n\\nSurprisingly good food really. I love their super mega sampler appetizer!!! With a table of 8 we were still nibbling politely as our food arrived. With a table of 4 it almost could have been dinner. \\n\\nAnd everything is good and you can read other reviews about the valley locations to hear about the huge platters of food, the friendly service, the fun presentation and how cute the place is decorated. Here's what you need to know - CHEESECAKE.\\n\\nOh yes. I said it. Cheesecake. So we got a tip from our server that it's this super secret recipe that their head Chef only makes and then send it over to all locations to sell. It's been in his family for years and it's won all kinds of awards. How could we not try it?\\n\\nOh my freaking goodness. It is the bestest cheesecake ever. SO good. Skip all the great Greek deserts, and get the cheesecake. You'll be glad you did.",
+          "explanation": "Extremely positive review with enthusiastic praise and specific highlights.",
+          "error_magnitude": 1,
+          "error_type": "overestimate"
+        },
+        {
+          "predicted": 1,
+          "actual": 2,
+          "review_text": "This is the place that first started serving fried Oreos and Twinkies in Las Vegas. This is also the place that has scantily clad women in front handing out beads. This is a slot machine only type of casino that we walked in and out of because it smelled of the same skanky oil it smelled like when I was last here about 3.5 years ago.",
+          "explanation": "Very negative review with strong criticism and specific complaints.",
+          "error_magnitude": 1,
+          "error_type": "underestimate"
+        },
+        {
+          "predicted": 1,
+          "actual": 2,
+          "review_text": "went to Frys tonight to pickup some groceries and thought I would try their new semi-automated deli pickup service. filled out the necessary request and received a receipt saying that my deli would be ready after 7:21 pm. Great\\nWent back to the deli at 7:31pm and my order was not there, Inquired to the person behind the counter on where my order was. He glanced towards the receipt machine and there was my order. Asked what happened and his excuse was that he was not here, ok you are now....ridiculous. If you're going to add an automated service make sure it works, maybe you should consider adding an audible alarm so people know that an order needs to be filled (since you have many people rotating in and out of the area)\\nI just told him to forget it and went to checkout.",
+          "explanation": "Very negative review with specific complaints about service issues and poor customer experience.",
+          "error_magnitude": 1,
+          "error_type": "underestimate"
+        },
+        {
+          "predicted": 4,
+          "actual": 3,
+          "review_text": "My wife and I order from here every now and then when we're in the mood for chinese. I haven't noticed a difference in quality from here to China-a-go-go, or even New York Chinese in Summerlin. Maybe I'm not as much of a Chinese Food Connoisseur as I thought I was after reading other people's reviews, but it's close to our house and decently priced. Nice food portions too, so we always have left overs, which I think is a plus.",
+          "explanation": "Positive review with mention of good value, decent quality, and convenience.",
+          "error_magnitude": 1,
+          "error_type": "overestimate"
+        }
+      ],
+      "errors_by_true_rating": {
+        "1": 1,
+        "4": 3,
+        "3": 2,
+        "2": 3
+      },
+      "errors_by_predicted_rating": {
+        "4": 3,
+        "5": 3,
+        "1": 3
+      }
+    },
+    "reasoning_errors": null,
+    "recommendations": [
+      "Low prediction accuracy detected. Consider few-shot prompting or prompt refinement."
+    ]
+  },
+  "cache_stats": {
+    "cache_hits": 45,
+    "cache_misses": 1,
+    "hit_rate_percent": 97.83,
+    "total_requests": 46,
+    "cache_enabled": true,
+    "model_type": "Qwen3-8B Local",
+    "backend": "Qwen3-8B (Gemini Replacement)"
+  },
+  "execution_time": 8.727929,
+  "timestamp": "2025-10-09T19:33:18.303424"
+}

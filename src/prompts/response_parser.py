@@ -126,14 +126,31 @@ class ResponseParser:
     
     def parse_response_comprehensive(self, response_text: str, response_type: str = "zero_shot") -> ParseResult:
         """
-        Comprehensive parsing and validation with detailed error tracking.
+        Parse and validate AI responses with comprehensive error tracking.
+        
+        This is the critical function that converts raw AI text into structured data.
+        The AI might return responses in various formats (markdown, plain text, etc.)
+        and this function extracts the JSON and validates it meets our requirements.
+        
+        The parsing process:
+        1. Extract JSON from response (handles markdown code blocks, plain text, etc.)
+        2. Parse JSON and validate syntax
+        3. Check required fields exist (stars, explanation, etc.)
+        4. Validate field types and ranges (stars must be 1-5 integer)
+        5. Track errors for analysis and system improvement
+        6. Return structured result with success/failure info
         
         Args:
-            response_text: Raw response text from API
-            response_type: Type of response ("zero_shot", "chain_of_thought", "multi_objective")
+            response_text: Raw text response from AI model (e.g., "```json\n{\"stars\": 4}```")
+            response_type: Type of prompt used ("zero_shot", "chain_of_thought", "multi_objective")
             
         Returns:
-            ParseResult with detailed parsing information
+            ParseResult containing:
+            - is_valid_json: Whether JSON was successfully parsed
+            - stars: Extracted star rating (1-5) or None if failed
+            - parsed_json: Full parsed JSON object
+            - error_category: Type of error if parsing failed
+            - error_message: Detailed error description
         """
         result = ParseResult(raw_response=response_text)
         

@@ -30,8 +30,8 @@ def setup_logging(log_level="INFO"):
 
 # Import core modules
 try:
-    from config.settings import config_manager
-    from database.db_manager import db_manager
+    from src.config.settings import config_manager
+    from src.database.db_manager import db_manager
 except ImportError as e:
     print(f"Failed to import core modules: {e}")
     print("Make sure you're running from the project root directory")
@@ -104,18 +104,18 @@ class SystemValidator:
         self.logger.info("=== Import Validation ===")
         
         core_modules = [
-            ("data.dataset_loader", "DatasetLoader"),
-            ("data.data_preprocessor", "DataPreprocessor"),
-            ("data.sampler", "Sampler"),
-            ("data.adversarial_generator", "AdversarialGenerator"),
-            ("api.gemini_client", "GeminiClient"),
-            ("prompts.prompt_templates", "PromptTemplate"),
-            ("evaluation.metrics_calculator", "MetricsCalculator"),
-            ("evaluation.response_parser", "ResponseParser"),
-            ("reporting.report_generator", "ReportGenerator"),
-            ("experiments.experiment_orchestrator", "run_orchestrated_experiments"),
-            ("security.security_manager", "SecurityManager"),
-            ("database.db_manager", "db_manager"),
+            ("src.data.dataset_loader", "DatasetLoader"),
+            ("src.data.preprocessor", "DataPreprocessor"),
+            ("src.data.sampler", "Sampler"),
+            ("src.data.adversarial_generator", "AdversarialGenerator"),
+            ("src.api.gemini_client", "GeminiClient"),
+            ("src.prompts.prompt_templates", "ZeroShotPrompt"),
+            ("src.evaluation.metrics_calculator", "MetricsCalculator"),
+            ("src.prompts.response_parser", "ResponseParser"),
+            ("src.reporting.report_generator", "ReportGenerator"),
+            ("src.experiments.experiment_orchestrator", "run_orchestrated_experiments"),
+            ("src.security.credential_manager", "SecurityManager"),
+            ("src.database.db_manager", "db_manager"),
         ]
         
         all_imports_successful = True
@@ -200,8 +200,8 @@ class SystemValidator:
         self.logger.info("=== Data Loading Validation ===")
         
         try:
-            from data.dataset_loader import DatasetLoader
-            from data.sampler import Sampler
+            from src.data.dataset_loader import DatasetLoader
+            from src.data.sampler import Sampler
             
             loader = DatasetLoader()
             sampler = Sampler()
@@ -234,7 +234,7 @@ class SystemValidator:
         self.logger.info("=== Prompt System Validation ===")
         
         try:
-            from prompts.prompt_templates import (
+            from src.prompts.prompt_templates import (
                 ZeroShotPrompt, FewShotPrompt, ChainOfThoughtPrompt, MultiObjectivePrompt
             )
             
@@ -242,33 +242,33 @@ class SystemValidator:
             
             # Test zero-shot prompt
             zero_shot = ZeroShotPrompt()
-            prompt, version = zero_shot.create_prompt(test_review)
-            if prompt and version:
-                self.log_result("zero_shot_prompt", True, f"Generated prompt (v{version})")
+            prompt = zero_shot.generate_prompt(test_review)
+            if prompt and len(prompt) > 0:
+                self.log_result("zero_shot_prompt", True, f"Generated prompt (v{zero_shot.version})")
             else:
                 self.log_result("zero_shot_prompt", False, "Failed to generate zero-shot prompt")
             
             # Test few-shot prompt
             few_shot = FewShotPrompt()
-            prompt, version = few_shot.create_prompt(test_review)
-            if prompt and version:
-                self.log_result("few_shot_prompt", True, f"Generated prompt (v{version})")
+            prompt = few_shot.generate_prompt(test_review)
+            if prompt and len(prompt) > 0:
+                self.log_result("few_shot_prompt", True, f"Generated prompt (v{few_shot.version})")
             else:
                 self.log_result("few_shot_prompt", False, "Failed to generate few-shot prompt")
             
             # Test chain-of-thought prompt
             cot = ChainOfThoughtPrompt()
-            prompt, version = cot.create_prompt(test_review)
-            if prompt and version:
-                self.log_result("cot_prompt", True, f"Generated prompt (v{version})")
+            prompt = cot.generate_prompt(test_review)
+            if prompt and len(prompt) > 0:
+                self.log_result("cot_prompt", True, f"Generated prompt (v{cot.version})")
             else:
                 self.log_result("cot_prompt", False, "Failed to generate CoT prompt")
             
             # Test multi-objective prompt
             multi = MultiObjectivePrompt()
-            prompt, version = multi.create_prompt(test_review)
-            if prompt and version:
-                self.log_result("multi_objective_prompt", True, f"Generated prompt (v{version})")
+            prompt = multi.generate_prompt(test_review)
+            if prompt and len(prompt) > 0:
+                self.log_result("multi_objective_prompt", True, f"Generated prompt (v{multi.version})")
             else:
                 self.log_result("multi_objective_prompt", False, "Failed to generate multi-objective prompt")
             
@@ -283,29 +283,29 @@ class SystemValidator:
         self.logger.info("=== Response Parsing Validation ===")
         
         try:
-            from evaluation.response_parser import ResponseParser
+            from src.prompts.response_parser import ResponseParser
             
             parser = ResponseParser()
             
             # Test valid JSON response
             valid_response = '{"stars": 5, "explanation": "Great review!"}'
-            parsed = parser.parse_json_response(valid_response)
-            if parsed and parsed.get("stars") == 5:
+            parsed_json, error_msg = parser.parse_and_validate_json(valid_response)
+            if parsed_json and parsed_json.get("stars") == 5:
                 self.log_result("json_parsing_valid", True, "Valid JSON parsed correctly")
             else:
-                self.log_result("json_parsing_valid", False, "Failed to parse valid JSON")
+                self.log_result("json_parsing_valid", False, f"Failed to parse valid JSON: {error_msg}")
             
             # Test invalid JSON response
             invalid_response = '{"stars": 5, "explanation": "Missing quote}'
-            try:
-                parsed = parser.parse_json_response(invalid_response)
-                self.log_result("json_parsing_invalid", False, "Should have failed on invalid JSON")
-            except:
+            parsed_json, error_msg = parser.parse_and_validate_json(invalid_response)
+            if parsed_json is None and error_msg:
                 self.log_result("json_parsing_invalid", True, "Correctly handled invalid JSON")
+            else:
+                self.log_result("json_parsing_invalid", False, "Should have failed on invalid JSON")
             
-            # Test compliance checking
-            compliance = parser.check_json_compliance(valid_response)
-            if compliance:
+            # Test comprehensive parsing
+            result = parser.parse_response_comprehensive(valid_response, "zero_shot")
+            if result.is_valid_format and result.parsed_json:
                 self.log_result("json_compliance", True, "JSON compliance check works")
             else:
                 self.log_result("json_compliance", False, "JSON compliance check failed")
@@ -321,7 +321,7 @@ class SystemValidator:
         self.logger.info("=== Metrics Calculation Validation ===")
         
         try:
-            from evaluation.metrics_calculator import MetricsCalculator
+            from src.evaluation.metrics_calculator import MetricsCalculator
             
             calculator = MetricsCalculator()
             
@@ -355,14 +355,14 @@ class SystemValidator:
         self.logger.info("=== API Client Validation ===")
         
         try:
-            from api.gemini_client import GeminiClient
+            from src.api.gemini_client import create_gemini_client
             
             # Check if API key is available
             if not config_manager.api_config.gemini_api_key:
                 self.log_result("api_client", False, "API key not configured - skipping API tests")
                 return False
             
-            client = GeminiClient()
+            client = create_gemini_client()
             
             # Test simple API call
             test_prompt = "Say 'Hello, World!' in JSON format: {\"message\": \"Hello, World!\"}"
@@ -395,7 +395,7 @@ class SystemValidator:
         self.logger.info("=== Reporting System Validation ===")
         
         try:
-            from reporting.report_generator import ReportGenerator
+            from src.reporting.report_generator import ReportGenerator
             
             generator = ReportGenerator()
             
@@ -407,8 +407,8 @@ class SystemValidator:
                 "json_compliance": 0.95
             }
             
-            # Generate a simple report
-            report_content = generator.generate_summary_report([dummy_results])
+            # Generate a comprehensive report
+            report_content = generator.generate_comprehensive_report([dummy_results])
             
             if report_content and len(report_content) > 100:
                 self.log_result("report_generation", True, f"Generated report ({len(report_content)} chars)")
@@ -431,7 +431,7 @@ class SystemValidator:
                 self.log_result("end_to_end_test", False, "API key not configured - skipping E2E test")
                 return False
             
-            from experiments.experiment_orchestrator import run_orchestrated_experiments
+            from src.experiments.experiment_orchestrator import run_orchestrated_experiments
             
             # Run minimal experiment
             self.logger.info("Running minimal orchestrated experiment...")
@@ -569,7 +569,7 @@ Generated by System Validator
         # Ensure outputs directory exists
         Path("outputs").mkdir(exist_ok=True)
         
-        with open("outputs/SYSTEM_VALIDATION_REPORT.md", "w") as f:
+        with open("outputs/SYSTEM_VALIDATION_REPORT.md", "w", encoding="utf-8") as f:
             f.write(report)
         
         self.logger.info(f"Validation report saved to outputs/SYSTEM_VALIDATION_REPORT.md")

@@ -173,14 +173,18 @@ Review: "{review_text}" """
     
     def generate_prompt(self, review_text: str, **kwargs) -> str:
         """
-        Generate zero-shot classification prompt.
+        Generate zero-shot classification prompt (no examples provided to AI).
+        
+        Zero-shot means the AI gets no examples - just the instruction and the review to classify.
+        This tests the AI's inherent understanding of sentiment without any guidance.
+        The prompt asks for strict JSON format to ensure consistent, parseable responses.
         
         Args:
-            review_text: The review text to classify
-            **kwargs: Additional parameters (unused for zero-shot)
+            review_text: The review text to classify (e.g., "Great food but slow service")
+            **kwargs: Additional parameters (unused for zero-shot, but kept for interface consistency)
             
         Returns:
-            Complete prompt string
+            Complete prompt string ready to send to AI model
         """
         prompt = f"""Classify the following Yelp review into 1–5 stars. Output in strict JSON: {{ "stars": X, "explanation": "..." }}
 

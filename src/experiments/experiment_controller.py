@@ -11,7 +11,7 @@ from typing import Dict, List, Any, Optional, Tuple
 from dataclasses import dataclass, asdict
 from datasets import Dataset
 
-from ..api.gemini_client import GeminiClient, APIResponse, ModelParameters
+from ..api.gemini_client import create_gemini_client, APIResponse, ModelParameters
 from ..prompts.prompt_templates import PromptManager, PromptTemplate
 from ..prompts.response_parser import ResponseParser, ParseResult
 from ..data.data_manager import DataManager
@@ -30,7 +30,7 @@ class ExperimentConfig:
     sample_size: int = 200
     prompt_type: str = "zero_shot"  # "zero_shot" or "few_shot"
     prompt_version: str = "1.0"
-    model_name: str = "gemini-flash-latest"
+    model_name: str = "qwen3-8b-optimized"
     model_parameters: Dict[str, Any] = None
     batch_size: int = 10
     max_concurrent_requests: int = 5
@@ -119,14 +119,14 @@ class ClassificationExperimentController:
     """
     
     def __init__(self, 
-                 gemini_client: GeminiClient,
+                 gemini_client,
                  data_manager: Optional[DataManager] = None,
                  evaluation_engine: Optional[EvaluationEngine] = None):
         """
         Initialize experiment controller.
         
         Args:
-            gemini_client: Configured Gemini API client
+            gemini_client: Configured AI API client
             data_manager: Data management component (creates default if None)
             evaluation_engine: Evaluation component (creates default if None)
         """
@@ -199,13 +199,22 @@ class ClassificationExperimentController:
     
     async def run_zero_shot_experiment(self, config: ExperimentConfig) -> ExperimentResult:
         """
-        Run zero-shot classification experiment.
+        Run zero-shot classification experiment (AI classifies reviews without examples).
+        
+        This function orchestrates the complete experiment workflow:
+        1. Store experiment configuration in database for audit trail
+        2. Load dataset (Yelp reviews) and sample the requested number of reviews
+        3. Generate zero-shot prompts (no examples, just "classify this review")
+        4. Send all prompts to AI in batches with rate limiting
+        5. Parse AI responses and extract star ratings
+        6. Calculate accuracy by comparing AI predictions to human labels
+        7. Store all results in database and return comprehensive results
         
         Args:
-            config: Experiment configuration
+            config: ExperimentConfig containing all experiment settings (sample size, model, etc.)
             
         Returns:
-            Complete experiment results
+            ExperimentResult with accuracy metrics, individual responses, timing, and metadata
         """
         logger.info(f"Starting zero-shot experiment: {config.experiment_name}")
         start_time = datetime.now()
@@ -873,7 +882,7 @@ class ClassificationExperimentController:
 async def run_classification_experiment(experiment_name: str,
                                       prompt_type: str = "zero_shot",
                                       sample_size: int = 20,
-                                      gemini_client: Optional[GeminiClient] = None,
+                                      gemini_client = None,
                                       save_results: bool = True,
                                       **kwargs) -> ExperimentResult:
     """
@@ -883,7 +892,7 @@ async def run_classification_experiment(experiment_name: str,
         experiment_name: Name for the experiment
         prompt_type: Type of prompt ("zero_shot" or "few_shot")
         sample_size: Number of samples to process
-        gemini_client: Gemini client (creates default if None)
+        gemini_client: AI client (creates default if None)
         save_results: Whether to save results to file
         **kwargs: Additional configuration parameters
         
@@ -893,7 +902,14 @@ async def run_classification_experiment(experiment_name: str,
     # Create client if not provided
     if gemini_client is None:
         from ..api.gemini_client import create_gemini_client
-        gemini_client = create_gemini_client()
+        from ..config.settings import config_manager
+        
+        # Get model configuration from settings
+        default_config = config_manager.create_experiment_config()
+        gemini_client = create_gemini_client(
+            model_name=default_config.model_version,
+            **default_config.model_parameters
+        )
     
     # Create controller
     controller = ClassificationExperimentController(gemini_client)

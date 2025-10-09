@@ -50,21 +50,36 @@ class DatabaseManager:
             raise
     
     def get_connection(self) -> sqlite3.Connection:
-        """Get database connection with row factory."""
+        """
+        Get database connection with enhanced row access.
+        
+        Sets up the connection to return rows that can be accessed like dictionaries
+        (row['column_name']) instead of just tuples. This makes the code more readable
+        and less error-prone.
+        
+        Returns:
+            SQLite connection ready for use
+        """
         conn = sqlite3.connect(self.db_path)
-        conn.row_factory = sqlite3.Row  # Enable dict-like access
+        conn.row_factory = sqlite3.Row  # Enable dict-like access to columns
         return conn
     
     def execute_query(self, query: str, params: tuple = ()) -> List[sqlite3.Row]:
         """
-        Execute SELECT query and return results.
+        Execute SELECT query and return results (for reading data).
+        
+        This is used to retrieve data from the database, like getting experiment results,
+        checking if records exist, or fetching configuration data.
+        
+        Example usage:
+        results = db_manager.execute_query("SELECT * FROM experiments WHERE id = ?", (123,))
         
         Args:
-            query: SQL query string
-            params: Query parameters
+            query: SQL SELECT query string with ? placeholders for parameters
+            params: Tuple of values to substitute for ? placeholders (prevents SQL injection)
             
         Returns:
-            List of result rows
+            List of result rows that can be accessed like dictionaries
         """
         with self.get_connection() as conn:
             cursor = conn.execute(query, params)
@@ -72,14 +87,24 @@ class DatabaseManager:
     
     def execute_insert(self, query: str, params: tuple = ()) -> int:
         """
-        Execute INSERT query and return last row ID.
+        Execute INSERT query and return the ID of the newly created record.
+        
+        This is used to add new data to the database, like storing experiment results,
+        saving AI responses, or logging prompt executions. The returned ID can be used
+        to reference this record in other tables.
+        
+        Example usage:
+        experiment_id = db_manager.execute_insert(
+            "INSERT INTO experiments (name, config) VALUES (?, ?)", 
+            ("my_experiment", json.dumps(config))
+        )
         
         Args:
-            query: SQL query string
-            params: Query parameters
+            query: SQL INSERT query string with ? placeholders for parameters
+            params: Tuple of values to substitute for ? placeholders (prevents SQL injection)
             
         Returns:
-            Last inserted row ID
+            ID of the newly inserted record (auto-generated primary key)
         """
         with self.get_connection() as conn:
             cursor = conn.execute(query, params)
@@ -88,14 +113,24 @@ class DatabaseManager:
     
     def execute_update(self, query: str, params: tuple = ()) -> int:
         """
-        Execute UPDATE/DELETE query and return affected rows.
+        Execute UPDATE or DELETE query and return number of affected rows.
+        
+        This is used to modify existing data in the database, like updating experiment
+        status, correcting data, or deleting old records. The return value tells you
+        how many records were actually changed.
+        
+        Example usage:
+        rows_updated = db_manager.execute_update(
+            "UPDATE experiments SET status = ? WHERE id = ?", 
+            ("completed", 123)
+        )
         
         Args:
-            query: SQL query string
-            params: Query parameters
+            query: SQL UPDATE or DELETE query string with ? placeholders for parameters
+            params: Tuple of values to substitute for ? placeholders (prevents SQL injection)
             
         Returns:
-            Number of affected rows
+            Number of rows that were actually modified by the query
         """
         with self.get_connection() as conn:
             cursor = conn.execute(query, params)

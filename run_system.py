@@ -117,6 +117,8 @@ def validate_system_setup():
         logger.error(traceback.format_exc())
         return False
 
+
+
 def main():
     """Main application entry point."""
     parser = argparse.ArgumentParser(description="Yelp Review AI System")
@@ -143,6 +145,8 @@ def main():
     parser.add_argument("--output-directory", default="outputs",
                        help="Output directory for results and reports")
     
+
+    
     args = parser.parse_args()
     
     # Setup logging level
@@ -163,8 +167,10 @@ def main():
         
         logger.info("System initialized successfully")
         logger.info("Ready for experiment execution")
-        logger.info("Use --run-orchestrated to run orchestrated experiments")
-        logger.info("Use --help to see all available options")
+        logger.info("Available commands:")
+        logger.info("  --validate-setup: Validate system configuration")
+        logger.info("  --run-orchestrated: Run orchestrated experiments")
+        logger.info("  --help: Show all available options")
         
         return 0
         

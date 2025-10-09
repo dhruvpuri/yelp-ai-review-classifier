@@ -30,6 +30,9 @@ class DomainShiftResult:
     timestamp: datetime
 
 
+# Removed DomainShiftSummary wrapper class - using ExperimentResult instead
+
+
 class DomainShiftAnalyzer:
     """
     Analyzer for testing model robustness across different domains.
@@ -73,6 +76,74 @@ class DomainShiftAnalyzer:
         
         logger.info("Domain shift analyzer initialized")
     
+    async def run_domain_shift_analysis(self, 
+                                      source_domain: str = 'yelp',
+                                      target_domains: List[str] = None,
+                                      sample_size: int = 50,
+                                      prompt_type: str = 'zero_shot',
+                                      source_dataset: str = None,
+                                      target_datasets: List[str] = None,
+                                      **kwargs) -> Dict[str, Any]:
+        """
+        Run domain shift analysis comparing performance across domains.
+        Returns a single dictionary with all results for orchestrator compatibility.
+        """
+        # Handle both parameter naming conventions
+        if source_dataset:
+            source_domain = source_dataset.replace('_review_full', '').replace('_', '')
+        if target_datasets:
+            target_domains = target_datasets
+        if target_domains is None:
+            target_domains = ['amazon_polarity', 'imdb']
+            
+        # Get the list results from cross-domain evaluation
+        results_list = await self.run_cross_domain_evaluation(
+            source_domain=f"{source_domain}_review_full" if source_domain == 'yelp' else source_domain,
+            target_domains=target_domains,
+            prompt_type=prompt_type,
+            sample_size=sample_size
+        )
+        
+        # Convert list to dictionary format for orchestrator
+        domain_shift_summary = {
+            'source_domain': source_domain,
+            'target_domains': target_domains,
+            'sample_size': sample_size,
+            'prompt_type': prompt_type,
+            'results': {},
+            'summary': {
+                'total_domains_tested': len(target_domains),
+                'successful_domains': len(results_list),
+                'average_accuracy_drop': 0.0,
+                'average_f1_drop': 0.0
+            },
+            'timestamp': datetime.now().isoformat()
+        }
+        
+        # Process results if any
+        if results_list:
+            accuracy_drops = []
+            f1_drops = []
+            
+            for result in results_list:
+                if hasattr(result, 'target_domain'):
+                    domain_name = result.target_domain
+                    domain_shift_summary['results'][domain_name] = {
+                        'accuracy_drop': result.performance_degradation.get('accuracy_drop', 0.0),
+                        'f1_drop': result.performance_degradation.get('f1_drop', 0.0),
+                        'target_accuracy': result.target_performance.get('accuracy', 0.0),
+                        'source_accuracy': result.source_performance.get('accuracy', 0.0)
+                    }
+                    accuracy_drops.append(result.performance_degradation.get('accuracy_drop', 0.0))
+                    f1_drops.append(result.performance_degradation.get('f1_drop', 0.0))
+            
+            if accuracy_drops:
+                domain_shift_summary['summary']['average_accuracy_drop'] = sum(accuracy_drops) / len(accuracy_drops)
+                domain_shift_summary['summary']['average_f1_drop'] = sum(f1_drops) / len(f1_drops)
+        
+        # Return the dictionary directly - orchestrator will handle serialization
+        return domain_shift_summary
+    
     async def run_cross_domain_evaluation(self,
                                         source_domain: str,
                                         target_domains: List[str],
@@ -98,12 +169,15 @@ class DomainShiftAnalyzer:
         
         # First, establish baseline performance on source domain
         logger.info(f"Establishing baseline performance on source domain: {source_domain}")
-        source_config = self.experiment_controller.create_experiment_config(
+        
+        # Import here to avoid circular imports
+        from ..experiments.experiment_controller import ExperimentConfig
+        
+        source_config = ExperimentConfig(
             experiment_name=f"domain_shift_baseline_{source_domain}",
             dataset_name=source_domain,
-            prompt_type=prompt_type,
             sample_size=sample_size,
-            **experiment_kwargs
+            prompt_type=prompt_type
         )
         
         source_result = await self._run_domain_experiment(source_config)
@@ -115,12 +189,11 @@ class DomainShiftAnalyzer:
         for target_domain in target_domains:
             logger.info(f"Testing on target domain: {target_domain}")
             
-            target_config = self.experiment_controller.create_experiment_config(
+            target_config = ExperimentConfig(
                 experiment_name=f"domain_shift_{source_domain}_to_{target_domain}",
                 dataset_name=target_domain,
-                prompt_type=prompt_type,
                 sample_size=sample_size,
-                **experiment_kwargs
+                prompt_type=prompt_type
             )
             
             target_result = await self._run_domain_experiment(target_config)
@@ -167,14 +240,7 @@ class DomainShiftAnalyzer:
     
     async def _run_domain_experiment(self, config: ExperimentConfig) -> Any:
         """Run experiment for a specific domain."""
-        if config.prompt_type == "zero_shot":
-            return await self.experiment_controller.run_zero_shot_experiment(config)
-        elif config.prompt_type == "few_shot":
-            return await self.experiment_controller.run_few_shot_experiment(config)
-        elif config.prompt_type == "chain_of_thought":
-            return await self.experiment_controller.run_chain_of_thought_experiment(config)
-        else:
-            raise ValueError(f"Unsupported prompt type: {config.prompt_type}")
+        return await self.experiment_controller.run_experiment(config)
     
     def _extract_performance_metrics(self, evaluation_result: EvaluationResult) -> Dict[str, float]:
         """Extract key performance metrics from evaluation result."""

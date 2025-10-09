@@ -54,19 +54,32 @@ class DataManager:
                                 stratified_sampling: bool = True,
                                 create_provenance: bool = True) -> Tuple[Dataset, Dict[str, Any]]:
         """
-        Complete pipeline: load, preprocess, sample, and track dataset.
+        Complete data pipeline: load, clean, sample, and track dataset for experiments.
+        
+        This is the main function that prepares data for experiments. It handles the complete
+        workflow from raw dataset to experiment-ready data with full audit trail.
+        
+        The pipeline steps:
+        1. Load dataset from HuggingFace (Yelp, Amazon, IMDB)
+        2. Preprocess text (clean, normalize, validate)
+        3. Filter out problematic reviews (too short/long, invalid format)
+        4. Sample the requested number of reviews (stratified to maintain class balance)
+        5. Create provenance record with SHA256 hash for reproducibility
+        6. Return ready-to-use dataset with complete metadata
         
         Args:
-            dataset_name: Name of dataset to load
-            split: Dataset split
-            sample_size: Sample size (uses default if None)
-            preprocess: Whether to preprocess text
-            filter_by_length: Whether to filter by text length
-            stratified_sampling: Whether to use stratified sampling
-            create_provenance: Whether to create provenance record
+            dataset_name: Which dataset to load ('yelp_review_full', 'amazon_polarity', 'imdb')
+            split: Which part of dataset ('train', 'test') - usually 'test' for experiments
+            sample_size: How many reviews to use (None = use default from config)
+            preprocess: Whether to clean and normalize text (recommended: True)
+            filter_by_length: Whether to remove very short/long reviews (recommended: True)
+            stratified_sampling: Whether to maintain class balance when sampling (recommended: True)
+            create_provenance: Whether to create audit trail with hash (recommended: True)
             
         Returns:
-            Tuple[Dataset, Dict]: Prepared dataset and metadata
+            Tuple containing:
+            - Dataset: Ready-to-use dataset with 'text' and 'stars' columns
+            - Dict: Metadata with provenance, statistics, and processing info
         """
         logger.info(f"Loading and preparing dataset: {dataset_name} ({split})")
         

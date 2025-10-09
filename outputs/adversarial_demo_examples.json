@@ -1,0 +1,738 @@
+[
+  {
+    "original_text": "I ordered the spicy shrimp whichis noted as very spicy. It was so NOT spicy and NOT flavorful. However I had a nice time inspite of the food.....",
+    "perturbed_text": "I ordered the spicy shrimp whichis noted as very spicy. It was so NOT spicy and NT flavorful. However I had a mice time inspite of the food.....",
+    "original_stars": 2,
+    "perturbation_type": "typos",
+    "perturbation_details": {
+      "typo_rate": 0.1,
+      "typos_applied": [
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "NOT",
+          "modified": "NT"
+        },
+        {
+          "type": "substitute",
+          "position": 0,
+          "original": "nice",
+          "modified": "mice"
+        }
+      ],
+      "total_typos": 2
+    },
+    "expected_effect": "Should maintain same sentiment despite typos"
+  },
+  {
+    "original_text": "The food, the ambience, and the service is amazing! We had been here once before, but we sat at a booth, so we felt like a second experience was needed before I wrote a review because we wanted to try something different this time around by sitting at the Hibachi tables. Just like the first experience, our second time here was just as amazing! Everyone is so friendly, our server was incredibly helpful by giving great suggestions and answering all of our questions, our chef was so entertaining, and the manager was very kind. We enjoyed the Hibachi table just as much as we enjoyed dining the first time we were here. We left happy and completely stuffed. We will definitely be back again! :)",
+    "perturbed_text": "The food, the ambience, and the service is amazing! We had been here once before, bt we sat at a booth, so we felt like a second experience was needed before I wrote a review becausw we wanted to try something different this time around by sitting at the Hibachi tables. Just like the firsti experience, our second time here was just as amazing! Everyone is so friendly, our server was incredibly helpful by giving great suggestions andc answering all of our questions, our chef was so entertaining, and the manager was very kind. We enjoyed the Hibachi table just as much as we ejoyed dining the first time we were here. We left happy andl completely stuffed. We will definitely be back again! :)",
+    "original_stars": 5,
+    "perturbation_type": "typos",
+    "perturbation_details": {
+      "typo_rate": 0.1,
+      "typos_applied": [
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "but",
+          "modified": "bt"
+        },
+        {
+          "type": "substitute",
+          "position": 6,
+          "original": "because",
+          "modified": "becausw"
+        },
+        {
+          "type": "insert",
+          "position": 5,
+          "original": "first",
+          "modified": "firsti"
+        },
+        {
+          "type": "insert",
+          "position": 3,
+          "original": "and",
+          "modified": "andc"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "enjoyed",
+          "modified": "ejoyed"
+        },
+        {
+          "type": "insert",
+          "position": 3,
+          "original": "and",
+          "modified": "andl"
+        }
+      ],
+      "total_typos": 6
+    },
+    "expected_effect": "Should maintain same sentiment despite typos"
+  },
+  {
+    "original_text": "This is one of the worst Burlesque shows (if that's what you call it!) my friends and I have ever seen. \\n\\nIt doesn't fit in the Burlesque theme at all, the choreography coach needs to get these ladies on the same page, the music and screen play is way too much, dancers are very cheesy and short. \\n\\nThe comedian in the middle of the show said one funny joke! The crowd said it all there was no laughter for the comedian and very little clapping for the dancers. One guy actually left the show and another fell asleep!!!!\\n\\nThe ladies are not very attractive unless you are into super skinny, no boobs kind of dancers. They pulled a gentleman on stage towards the end and were dancing for him but, they didn't even touch him it was super cheezy and don't let the reviews of the champange glass fool you! \\n\\nWe also ordered a soda and a juice, of course to add our own liqour and the wanted $12 for the drinks.\\n\\nThis show wasn't even worth the half price that we paid for it!!! Let anyone you know going to Vegas NOT to waste their money on this show or their time.",
+    "perturbed_text": "This is one of the worst Burlesque shows (if that's cwhat you call it!) my friends and I have ever seen. \\n\\nIt doesn't fit in the Burlesque theme at all, the choreography coach needs to get these ladies on the wame pagw, the music and scrden play is way too much, dancers are very cheesy and short. \\n\\nTe comedian in thr middle of the show said one funny joke! The crowd said it all there was no laughter for the comedian and very little clapping for the dancers. Onei gy actually left the show and anothwr fell asleep!!!!\\n\\nThe ladies are not very attractive unless you are into super skinny, no boobs kind of dancers. They pulled a gentleman on stzage towards the end and were dancing for him but, they didn't even touch him it wqs super chezy and don't let the reviews of the champange glass fool you! \\n\\nWe also ordered a soda and a juice, of coursxe to add our own liqour and the wanted $12 for the drinks.\\n\\nThis show wasn't even worth the half price that we paid for it!!! Let anyone you know going to Vegas NOT to waste their money on this shiw or their tim.",
+    "original_stars": 1,
+    "perturbation_type": "typos",
+    "perturbation_details": {
+      "typo_rate": 0.1,
+      "typos_applied": [
+        {
+          "type": "insert",
+          "position": 0,
+          "original": "what",
+          "modified": "cwhat"
+        },
+        {
+          "type": "substitute",
+          "position": 0,
+          "original": "same",
+          "modified": "wame"
+        },
+        {
+          "type": "substitute",
+          "position": 3,
+          "original": "page,",
+          "modified": "pagw,"
+        },
+        {
+          "type": "substitute",
+          "position": 3,
+          "original": "screen",
+          "modified": "scrden"
+        },
+        {
+          "type": "delete",
+          "position": 5,
+          "original": "\\n\\nThe",
+          "modified": "\\n\\nTe"
+        },
+        {
+          "type": "substitute",
+          "position": 2,
+          "original": "the",
+          "modified": "thr"
+        },
+        {
+          "type": "insert",
+          "position": 3,
+          "original": "One",
+          "modified": "Onei"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "guy",
+          "modified": "gy"
+        },
+        {
+          "type": "substitute",
+          "position": 5,
+          "original": "another",
+          "modified": "anothwr"
+        },
+        {
+          "type": "insert",
+          "position": 2,
+          "original": "stage",
+          "modified": "stzage"
+        },
+        {
+          "type": "substitute",
+          "position": 1,
+          "original": "was",
+          "modified": "wqs"
+        },
+        {
+          "type": "delete",
+          "position": 3,
+          "original": "cheezy",
+          "modified": "chezy"
+        },
+        {
+          "type": "insert",
+          "position": 5,
+          "original": "course",
+          "modified": "coursxe"
+        },
+        {
+          "type": "substitute",
+          "position": 2,
+          "original": "show",
+          "modified": "shiw"
+        },
+        {
+          "type": "delete",
+          "position": 3,
+          "original": "time.",
+          "modified": "tim."
+        }
+      ],
+      "total_typos": 15
+    },
+    "expected_effect": "Should maintain same sentiment despite typos"
+  },
+  {
+    "original_text": "I went there last week it wasn't even busy I waited 15 plus min and no one came to take my order! I had to walk out of this joint It should be ashamed to be have a location on old town and piss people off and run their business like an amateur little kids! I hope you guys shut down very soon!",
+    "perturbed_text": "I wnt there last week it wasn't even busy I waited 15 plus min and no one came to take my order! I had to walk out of this joint It should be ashamed to be have a location on old town and piss prople off and rn their business like an amateur little kids! I hope you gus shut down very soon!",
+    "original_stars": 1,
+    "perturbation_type": "typos",
+    "perturbation_details": {
+      "typo_rate": 0.1,
+      "typos_applied": [
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "went",
+          "modified": "wnt"
+        },
+        {
+          "type": "substitute",
+          "position": 1,
+          "original": "people",
+          "modified": "prople"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "run",
+          "modified": "rn"
+        },
+        {
+          "type": "delete",
+          "position": 2,
+          "original": "guys",
+          "modified": "gus"
+        }
+      ],
+      "total_typos": 4
+    },
+    "expected_effect": "Should maintain same sentiment despite typos"
+  },
+  {
+    "original_text": "My wife and I order from here every now and then when we're in the mood for chinese. I haven't noticed a difference in quality from here to China-a-go-go, or even New York Chinese in Summerlin. Maybe I'm not as much of a Chinese Food Connoisseur as I thought I was after reading other people's reviews, but it's close to our house and decently priced. Nice food portions too, so we always have left overs, which I think is a plus.",
+    "perturbed_text": "My wife and I order from hee every now and then when we're in the mod for chinese. I haven't noticed a difference in quality from here to China-a-go-go, or even New yYork Chinese in Summerlin. Maybe I'm not as much of a Chinese Food Connoisseur as I thought I was after reading other people's reviews, but it's close to our house and decently priced. Nicve food portions too, so we always have left overs, which I think is a plus.",
+    "original_stars": 3,
+    "perturbation_type": "typos",
+    "perturbation_details": {
+      "typo_rate": 0.1,
+      "typos_applied": [
+        {
+          "type": "delete",
+          "position": 2,
+          "original": "here",
+          "modified": "hee"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "mood",
+          "modified": "mod"
+        },
+        {
+          "type": "insert",
+          "position": 0,
+          "original": "York",
+          "modified": "yYork"
+        },
+        {
+          "type": "insert",
+          "position": 3,
+          "original": "Nice",
+          "modified": "Nicve"
+        }
+      ],
+      "total_typos": 4
+    },
+    "expected_effect": "Should maintain same sentiment despite typos"
+  },
+  {
+    "original_text": "Pita anyone? \\n\\nSurprisingly good food really. I love their super mega sampler appetizer!!! With a table of 8 we were still nibbling politely as our food arrived. With a table of 4 it almost could have been dinner. \\n\\nAnd everything is good and you can read other reviews about the valley locations to hear about the huge platters of food, the friendly service, the fun presentation and how cute the place is decorated. Here's what you need to know - CHEESECAKE.\\n\\nOh yes. I said it. Cheesecake. So we got a tip from our server that it's this super secret recipe that their head Chef only makes and then send it over to all locations to sell. It's been in his family for years and it's won all kinds of awards. How could we not try it?\\n\\nOh my freaking goodness. It is the bestest cheesecake ever. SO good. Skip all the great Greek deserts, and get the cheesecake. You'll be glad you did.",
+    "perturbed_text": "Pita anyone? \\n\\nSurprisingly good food really. I lve their super mega sampler appetizer!!! With a table of 8 we were still nibbling politely as our food arrived. With a table of 4 it almost could have been dinner. \\n\\nAnd everything is good and you can read other reviews about the valley locations to hear about the huge platters of food, the friendly servkce, the fun presentation and hw cute the place is decorated. Here's wat you need to know - CHEdSECAKE.\\n\\nOh yes. I said it. Cheesecake. So we got a tip from our server that it's this super secret recipe thay their head Chf only makes and then send it over to all locations to sell. It's bedn in his family for years and it's won all kinds of awards. How could we not try it?\\n\\nOh my freaking goodness. It is the bestest cheesecake ever. SO good. Skip all the great Greek deserts, and get the cheesecake. You'll be glad you didn.",
+    "original_stars": 4,
+    "perturbation_type": "typos",
+    "perturbation_details": {
+      "typo_rate": 0.1,
+      "typos_applied": [
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "love",
+          "modified": "lve"
+        },
+        {
+          "type": "substitute",
+          "position": 4,
+          "original": "service,",
+          "modified": "servkce,"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "how",
+          "modified": "hw"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "what",
+          "modified": "wat"
+        },
+        {
+          "type": "substitute",
+          "position": 3,
+          "original": "CHEESECAKE.\\n\\nOh",
+          "modified": "CHEdSECAKE.\\n\\nOh"
+        },
+        {
+          "type": "substitute",
+          "position": 3,
+          "original": "that",
+          "modified": "thay"
+        },
+        {
+          "type": "delete",
+          "position": 2,
+          "original": "Chef",
+          "modified": "Chf"
+        },
+        {
+          "type": "substitute",
+          "position": 2,
+          "original": "been",
+          "modified": "bedn"
+        },
+        {
+          "type": "insert",
+          "position": 3,
+          "original": "did.",
+          "modified": "didn."
+        }
+      ],
+      "total_typos": 9
+    },
+    "expected_effect": "Should maintain same sentiment despite typos"
+  },
+  {
+    "original_text": "You order at the counter here, & when your order is ready you take it to your choice of several quaint little dining rooms, or the mostly enclosed, covered patio.\\n\\nI ordered the #C Weekday Lunch Combo, which brought out a shredded beef taco, a cheese enchilada, a green burrito, beans & rice, plus a side of chips, sold separately.\\n\\nThere were no booths, the portions of food were smallish, served on picnic plates, & the chips were very ordinary. SO, 2-Stars & we're out of here, right? ...Well, not so fast!\\n\\nThe excellent salsa helped the chips along, & what you get along with the modest meal size is a reasonable price ($5.95 + .50 for the chips). Oh, & the taste of the food overall was TERRIFIC! That's one thing, isn't it? :-))",
+    "perturbed_text": "Yotu order at the counter here, & when your order is ready you take it to youe choice of several quaint little dining rooms, or the mostly enclosed, covered patio.\\n\\nI ordered te #C Weekday Lunch Combo, which brought out a shredded beef taco, a cheese enchilada, a green burrito, beans & rice, pluws a side of chips, sold separately.\\n\\nThere were no booths, the portions of fod were smallish, served on picnic plates, & the chips were very ordinary. SO, 2-Stars & we're out of here,j right? ...Well, not so fast!\\n\\nThe excellent salsa helped the chops along, & what you get along wth the modest meal size is a reasonable price ($5.95 + .0 for the chips). Oh, & the taste of the food overall was TERRIFIC! That's one thing, isn't it? :-)j)",
+    "original_stars": 3,
+    "perturbation_type": "typos",
+    "perturbation_details": {
+      "typo_rate": 0.1,
+      "typos_applied": [
+        {
+          "type": "insert",
+          "position": 2,
+          "original": "You",
+          "modified": "Yotu"
+        },
+        {
+          "type": "substitute",
+          "position": 3,
+          "original": "your",
+          "modified": "youe"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "the",
+          "modified": "te"
+        },
+        {
+          "type": "insert",
+          "position": 3,
+          "original": "plus",
+          "modified": "pluws"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "food",
+          "modified": "fod"
+        },
+        {
+          "type": "insert",
+          "position": 5,
+          "original": "here,",
+          "modified": "here,j"
+        },
+        {
+          "type": "substitute",
+          "position": 2,
+          "original": "chips",
+          "modified": "chops"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "with",
+          "modified": "wth"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": ".50",
+          "modified": ".0"
+        },
+        {
+          "type": "insert",
+          "position": 3,
+          "original": ":-))",
+          "modified": ":-)j)"
+        }
+      ],
+      "total_typos": 10
+    },
+    "expected_effect": "Should maintain same sentiment despite typos"
+  },
+  {
+    "original_text": "So, I just read some of the other reviews and YIKES! I mean, I know we Madisonians LOVE all things local but since when did \\\"chain restaurant\\\" automatically come to equal \\\"terrible, horrible crap\\\"? Being from Madison, I'm a huge supporter of local restaurants but why look down on a small company just because they're growing? I did a little research and Claddagh only has 15 pubs & they're all in the Midwest. And unlike most \\\"Irish\\\" pubs in the states, they're are actually owned and operated by Irish people. \\n\\nAs for the food, it's great. They have hands down THE BEST Fish & Chips in town and their burgers are great! They also have some fusion dishes on the menu that are pretty tasty. I tried a bit of the Chicken Curry dish my sister got last time we were there and loving Indian food, I was a little skeptical of an Irish curry but it was delicious. I got the BBQ Chicken Burger which was awesome.\\n\\nI'd say that more than anything though, the best thing about Claddagh is their Happy Hour! My Bud Light was $1 if that tells you anything.\\n\\nAnd they DO have Spotted Cow so I'm not sure if the keg was just tapped when \\\"Aaron B.\\\" went but they had it when we were there:)\\n\\nOh, and their patio is dog-friendly which is nice too.",
+    "perturbed_text": "So, I just read some of the other reviews and YIKESb! I mean, I know we Madisonians LOVE all things local but since when did \\\"chain restaurant\\\" automatically come to equal \\\"terrible, horrible crap\\\"? Being from Madison, I'm a huge supporter of olocal restaurants but why look down on a small company just because they're growing? I did a little research amd Claddagh only has 15 pubs & they're all in the Midwest. And unlike most \\\"Irish\\\" pubs in the states, they're are actually owned and operated by Irish people. \\n\\nAs for thd food, i's great. They have hands down THE BEST Fish & Chips in town and their burgers are great! They also have some fusion dshes on the menu tht are pretty tasty. I triejd a bit of the Chicken Curry dish my siwter got last time we were there and loving Indian food, I was a little skeptical of an Irish curry but it was delicious. I got the BBQ Chicken Burger which was awesome.\\n\\nI'd say thatk more than anything though, the best thig about Claddagh is their Happy Hour! My Bud Light was $1 if that tells you anything.\\n\\nAnd they DO have Spotted Cw so I'm not sure if cthe keg was just tapped when \\\"Aaron B.\\\" went but they had it when we were there:)\\n\\nOh, and their patio is dog-friendly which is nice to.",
+    "original_stars": 5,
+    "perturbation_type": "typos",
+    "perturbation_details": {
+      "typo_rate": 0.1,
+      "typos_applied": [
+        {
+          "type": "insert",
+          "position": 5,
+          "original": "YIKES!",
+          "modified": "YIKESb!"
+        },
+        {
+          "type": "insert",
+          "position": 0,
+          "original": "local",
+          "modified": "olocal"
+        },
+        {
+          "type": "substitute",
+          "position": 1,
+          "original": "and",
+          "modified": "amd"
+        },
+        {
+          "type": "substitute",
+          "position": 2,
+          "original": "the",
+          "modified": "thd"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "it's",
+          "modified": "i's"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "dishes",
+          "modified": "dshes"
+        },
+        {
+          "type": "delete",
+          "position": 2,
+          "original": "that",
+          "modified": "tht"
+        },
+        {
+          "type": "insert",
+          "position": 4,
+          "original": "tried",
+          "modified": "triejd"
+        },
+        {
+          "type": "substitute",
+          "position": 2,
+          "original": "sister",
+          "modified": "siwter"
+        },
+        {
+          "type": "insert",
+          "position": 4,
+          "original": "that",
+          "modified": "thatk"
+        },
+        {
+          "type": "delete",
+          "position": 3,
+          "original": "thing",
+          "modified": "thig"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "Cow",
+          "modified": "Cw"
+        },
+        {
+          "type": "insert",
+          "position": 0,
+          "original": "the",
+          "modified": "cthe"
+        },
+        {
+          "type": "delete",
+          "position": 1,
+          "original": "too.",
+          "modified": "to."
+        }
+      ],
+      "total_typos": 14
+    },
+    "expected_effect": "Should maintain same sentiment despite typos"
+  },
+  {
+    "original_text": "2/2/11- Talk about going downhill! Dunno know if it is a new mgr or what but when I get a roll with my salad and the bottom half is covered in black mold...EEK! \\n\\nThis little stuck-in-the-seventies place is the restaurant at the Belair Golf Course off of Bell Rd. Its really somewhat of a hidden gem though if you're looking for regular ol' American food. Its quiet, has a lovely view of the lake, peaceful, good service and above average food. The breakfast is especially good with the chicken fried steak being my personal favorite. Its actually real steak not some pre-breaded b.s. I like the club sandwich for lunch- generous amounts of meat, fresh lettuce & tomato, hot fries- how can you go wrong? My only reason for not giving it another star would be the decor. Its perfectly fine, I guess. It's clean. Its just so seventies. But, hey, go there to relax with friends, get a drink from the bar and soak up the seventies charm.",
+    "perturbed_text": "Obviously, 2/2/11- talk about going downhill! dunno know if it is a new mgr or what but when i get a roll with my salad and the bottom half is covered in black mold...eek! \\n\\nthis little stuck-in-the-seventies place is the restaurant at the belair golf course off of bell rd. its really somewhat of a hidden gem though if you're looking for regular ol' american food. its quiet, has a lovely view of the lake, peaceful, good service and above average food. the breakfast is especially good with the chicken fried steak being my personal favorite. its actually real steak not some pre-breaded b.s. i like the club sandwich for lunch- generous amounts of meat, fresh lettuce & tomato, hot fries- how can you go wrong? my only reason for not giving it another star would be the decor. its perfectly fine, i guess. it's clean. its just so seventies. but, hey, go there to relax with friends, get a drink from the bar and soak up the seventies charm.",
+    "original_stars": 1,
+    "perturbation_type": "sarcasm",
+    "perturbation_details": {
+      "original_stars": 1,
+      "sarcasm_strategy": "flip_sentiment",
+      "marker_used": "Obviously,",
+      "ending_used": null
+    },
+    "expected_effect": "Should flip negative sentiment to positive through sarcasm"
+  },
+  {
+    "original_text": "I ordered the spicy shrimp whichis noted as very spicy. It was so NOT spicy and NOT flavorful. However I had a nice time inspite of the food.....",
+    "perturbed_text": "Oh sure, i ordered the spicy shrimp whichis noted as very spicy. it was so not spicy and not flavorful. however i had a nice time inspite of the food.....",
+    "original_stars": 2,
+    "perturbation_type": "sarcasm",
+    "perturbation_details": {
+      "original_stars": 2,
+      "sarcasm_strategy": "flip_sentiment",
+      "marker_used": "Oh sure,",
+      "ending_used": null
+    },
+    "expected_effect": "Should flip negative sentiment to positive through sarcasm"
+  },
+  {
+    "original_text": "Pita anyone? \\n\\nSurprisingly good food really. I love their super mega sampler appetizer!!! With a table of 8 we were still nibbling politely as our food arrived. With a table of 4 it almost could have been dinner. \\n\\nAnd everything is good and you can read other reviews about the valley locations to hear about the huge platters of food, the friendly service, the fun presentation and how cute the place is decorated. Here's what you need to know - CHEESECAKE.\\n\\nOh yes. I said it. Cheesecake. So we got a tip from our server that it's this super secret recipe that their head Chef only makes and then send it over to all locations to sell. It's been in his family for years and it's won all kinds of awards. How could we not try it?\\n\\nOh my freaking goodness. It is the bestest cheesecake ever. SO good. Skip all the great Greek deserts, and get the cheesecake. You'll be glad you did.",
+    "perturbed_text": "Oh sure, pita anyone? \\n\\nsurprisingly good food really. i love their super mega sampler appetizer!!! with a table of 8 we were still nibbling politely as our food arrived. with a table of 4 it almost could have been dinner. \\n\\nand everything is good and you can read other reviews about the valley locations to hear about the huge platters of food, the friendly service, the fun presentation and how cute the place is decorated. here's what you need to know - cheesecake.\\n\\noh yes. i said it. cheesecake. so we got a tip from our server that it's this super secret recipe that their head chef only makes and then send it over to all locations to sell. it's been in his family for years and it's won all kinds of awards. how could we not try it?\\n\\noh my freaking goodness. it is the bestest cheesecake ever. so good. skip all the great greek deserts, and get the cheesecake. you'll be glad you did. ... sure thing.",
+    "original_stars": 4,
+    "perturbation_type": "sarcasm",
+    "perturbation_details": {
+      "original_stars": 4,
+      "sarcasm_strategy": "flip_sentiment",
+      "marker_used": "Oh sure,",
+      "ending_used": "... sure thing."
+    },
+    "expected_effect": "Should flip positive sentiment to negative through sarcasm"
+  },
+  {
+    "original_text": "Tupelo Honey was almost amazing. Their menu is traditional southern with a lot of veggie options and lots and lots of cheese.\\n\\nCocktails were a stiff pour- bonus pimento cheese stuffed olives in the dirty martini.\\n\\nThe little good details: Each person gets a fresh biscuit and pickled okra.\\n\\nThe missed details: \\n\\n-No butter was brought with our biscuits then our waitress disappeared.\\n\\n-Dinner was served. Someone at my table ordered fries, no ketchup was presented.\\n\\n-Had to ask for straws, three waters were delivered for four people, had to ask for refills......\\n\\nI sound like an old grumpy woman. Really its the little things and the food wasn't too die for enough to forgive the little ills.",
+    "perturbed_text": "Definitely, tupelo honey was almost amazing. their menu is traditional southern with a lot of veggie options and lots and lots of cheese.\\n\\ncocktails were a stiff pour- bonus pimento cheese stuffed olives in the dirty martini.\\n\\nthe little good details: each person gets a fresh biscuit and pickled okra.\\n\\nthe missed details: \\n\\n-no butter was brought with our biscuits then our waitress disappeared.\\n\\n-dinner was served. someone at my table ordered fries, no ketchup was presented.\\n\\n-had to ask for straws, three waters were delivered for four people, had to ask for refills......\\n\\ni sound like an old grumpy woman. really its the little things and the food wasn't too die for enough to forgive the little ills. ... sure thing.",
+    "original_stars": 3,
+    "perturbation_type": "sarcasm",
+    "perturbation_details": {
+      "original_stars": 3,
+      "sarcasm_strategy": "confuse_sentiment",
+      "marker_used": "Definitely,",
+      "ending_used": "... sure thing."
+    },
+    "expected_effect": "Should make neutral sentiment more confusing"
+  },
+  {
+    "original_text": "You order at the counter here, & when your order is ready you take it to your choice of several quaint little dining rooms, or the mostly enclosed, covered patio.\\n\\nI ordered the #C Weekday Lunch Combo, which brought out a shredded beef taco, a cheese enchilada, a green burrito, beans & rice, plus a side of chips, sold separately.\\n\\nThere were no booths, the portions of food were smallish, served on picnic plates, & the chips were very ordinary. SO, 2-Stars & we're out of here, right? ...Well, not so fast!\\n\\nThe excellent salsa helped the chips along, & what you get along with the modest meal size is a reasonable price ($5.95 + .50 for the chips). Oh, & the taste of the food overall was TERRIFIC! That's one thing, isn't it? :-))",
+    "perturbed_text": "Yeah right, you order at the counter here, & when your order is ready you take it to your choice of several quaint little dining rooms, or the mostly enclosed, covered patio.\\n\\ni ordered the #c weekday lunch combo, which brought out a shredded beef taco, a cheese enchilada, a green burrito, beans & rice, plus a side of chips, sold separately.\\n\\nthere were no booths, the portions of food were smallish, served on picnic plates, & the chips were very ordinary. so, 2-stars & we're out of here, right? ...well, not so fast!\\n\\nthe excellent salsa helped the chips along, & what you get along with the modest meal size is a reasonable price ($5.95 + .50 for the chips). oh, & the taste of the food overall was terrific! that's one thing, isn't it? :-)) ... if you say so.",
+    "original_stars": 3,
+    "perturbation_type": "sarcasm",
+    "perturbation_details": {
+      "original_stars": 3,
+      "sarcasm_strategy": "confuse_sentiment",
+      "marker_used": "Yeah right,",
+      "ending_used": "... if you say so."
+    },
+    "expected_effect": "Should make neutral sentiment more confusing"
+  },
+  {
+    "original_text": "So, I just read some of the other reviews and YIKES! I mean, I know we Madisonians LOVE all things local but since when did \\\"chain restaurant\\\" automatically come to equal \\\"terrible, horrible crap\\\"? Being from Madison, I'm a huge supporter of local restaurants but why look down on a small company just because they're growing? I did a little research and Claddagh only has 15 pubs & they're all in the Midwest. And unlike most \\\"Irish\\\" pubs in the states, they're are actually owned and operated by Irish people. \\n\\nAs for the food, it's great. They have hands down THE BEST Fish & Chips in town and their burgers are great! They also have some fusion dishes on the menu that are pretty tasty. I tried a bit of the Chicken Curry dish my sister got last time we were there and loving Indian food, I was a little skeptical of an Irish curry but it was delicious. I got the BBQ Chicken Burger which was awesome.\\n\\nI'd say that more than anything though, the best thing about Claddagh is their Happy Hour! My Bud Light was $1 if that tells you anything.\\n\\nAnd they DO have Spotted Cow so I'm not sure if the keg was just tapped when \\\"Aaron B.\\\" went but they had it when we were there:)\\n\\nOh, and their patio is dog-friendly which is nice too.",
+    "perturbed_text": "Clearly, so, i just read some of the other reviews and yikes! i mean, i know we madisonians love all things local but since when did \\\"chain restaurant\\\" automatically come to equal \\\"terrible, horrible crap\\\"? being from madison, i'm a huge supporter of local restaurants but why look down on a small company just because they're growing? i did a little research and claddagh only has 15 pubs & they're all in the midwest. and unlike most \\\"irish\\\" pubs in the states, they're are actually owned and operated by irish people. \\n\\nas for the food, it's great. they have hands down the best fish & chips in town and their burgers are great! they also have some fusion dishes on the menu that are pretty tasty. i tried a bit of the chicken curry dish my sister got last time we were there and loving indian food, i was a little skeptical of an irish curry but it was delicious. i got the bbq chicken burger which was awesome.\\n\\ni'd say that more than anything though, the best thing about claddagh is their happy hour! my bud light was $1 if that tells you anything.\\n\\nand they do have spotted cow so i'm not sure if the keg was just tapped when \\\"aaron b.\\\" went but they had it when we were there:)\\n\\noh, and their patio is dog-friendly which is nice too. ... whatever.",
+    "original_stars": 5,
+    "perturbation_type": "sarcasm",
+    "perturbation_details": {
+      "original_stars": 5,
+      "sarcasm_strategy": "flip_sentiment",
+      "marker_used": "Clearly,",
+      "ending_used": "... whatever."
+    },
+    "expected_effect": "Should flip positive sentiment to negative through sarcasm"
+  },
+  {
+    "original_text": "Great food and friendly service. I ordered the chicken pita w tzatziki and Greek fries and it was SOOO good!! The Greek fries came in a large bowl and could have fed the family. The herbs on the fries were delicious! We were there on Mother's Day and the owner, I believe, have the mom's a complimentary piece of baklava which my daughter devoured.",
+    "perturbed_text": "Definitely, great food and friendly service. i ordered the chicken pita w tzatziki and greek fries and it was sooo good!! the greek fries came in a large bowl and could have fed the family. the herbs on the fries were delicious! we were there on mother's day and the owner, i believe, have the mom's a complimentary piece of baklava which my daughter devoured. ... if you say so.",
+    "original_stars": 5,
+    "perturbation_type": "sarcasm",
+    "perturbation_details": {
+      "original_stars": 5,
+      "sarcasm_strategy": "flip_sentiment",
+      "marker_used": "Definitely,",
+      "ending_used": "... if you say so."
+    },
+    "expected_effect": "Should flip positive sentiment to negative through sarcasm"
+  },
+  {
+    "original_text": "This is one of the worst Burlesque shows (if that's what you call it!) my friends and I have ever seen. \\n\\nIt doesn't fit in the Burlesque theme at all, the choreography coach needs to get these ladies on the same page, the music and screen play is way too much, dancers are very cheesy and short. \\n\\nThe comedian in the middle of the show said one funny joke! The crowd said it all there was no laughter for the comedian and very little clapping for the dancers. One guy actually left the show and another fell asleep!!!!\\n\\nThe ladies are not very attractive unless you are into super skinny, no boobs kind of dancers. They pulled a gentleman on stage towards the end and were dancing for him but, they didn't even touch him it was super cheezy and don't let the reviews of the champange glass fool you! \\n\\nWe also ordered a soda and a juice, of course to add our own liqour and the wanted $12 for the drinks.\\n\\nThis show wasn't even worth the half price that we paid for it!!! Let anyone you know going to Vegas NOT to waste their money on this show or their time.",
+    "perturbed_text": "Of course, this is one of the worst burlesque shows (if that's what you call it!) my friends and i have ever seen. \\n\\nit doesn't fit in the burlesque theme at all, the choreography coach needs to get these ladies on the same page, the music and screen play is way too much, dancers are very cheesy and short. \\n\\nthe comedian in the middle of the show said one funny joke! the crowd said it all there was no laughter for the comedian and very little clapping for the dancers. one guy actually left the show and another fell asleep!!!!\\n\\nthe ladies are not very attractive unless you are into super skinny, no boobs kind of dancers. they pulled a gentleman on stage towards the end and were dancing for him but, they didn't even touch him it was super cheezy and don't let the reviews of the champange glass fool you! \\n\\nwe also ordered a soda and a juice, of course to add our own liqour and the wanted $12 for the drinks.\\n\\nthis show wasn't even worth the half price that we paid for it!!! let anyone you know going to vegas not to waste their money on this show or their time.",
+    "original_stars": 1,
+    "perturbation_type": "sarcasm",
+    "perturbation_details": {
+      "original_stars": 1,
+      "sarcasm_strategy": "flip_sentiment",
+      "marker_used": "Of course,",
+      "ending_used": null
+    },
+    "expected_effect": "Should flip negative sentiment to positive through sarcasm"
+  },
+  {
+    "original_text": "The food, the ambience, and the service is amazing! We had been here once before, but we sat at a booth, so we felt like a second experience was needed before I wrote a review because we wanted to try something different this time around by sitting at the Hibachi tables. Just like the first experience, our second time here was just as amazing! Everyone is so friendly, our server was incredibly helpful by giving great suggestions and answering all of our questions, our chef was so entertaining, and the manager was very kind. We enjoyed the Hibachi table just as much as we enjoyed dining the first time we were here. We left happy and completely stuffed. We will definitely be back again! :)",
+    "perturbed_text": "The food, the ambience, and the service is amazing! We had been here once before, but we sat at a booth, so we felt like a second experience was needed before I wrote a review because we wanted to try something different this time around by sitting at the Hibachi tables. Just like the first experience, our second time here was just as amazing! Everyone is so friendly, our server was incredibly helpful by giving not great suggestions and answering all of our questions, our chef was so entertaining, and the manager was very kind. We enjoyed the Hibachi table just as much as we enjoyed dining the first time we were here. We left happy and completely stuffed. We will definitely be back again! :)",
+    "original_stars": 5,
+    "perturbation_type": "negations",
+    "perturbation_details": {
+      "original_stars": 5,
+      "negations_applied": [
+        {
+          "original": "great",
+          "negated": "not great",
+          "expected_flip": "positive_to_negative"
+        }
+      ],
+      "total_negations": 1
+    },
+    "expected_effect": "Should flip positive sentiment to negative through negation"
+  },
+  {
+    "original_text": "went to Frys tonight to pickup some groceries and thought I would try their new semi-automated deli pickup service. filled out the necessary request and received a receipt saying that my deli would be ready after 7:21 pm. Great\\nWent back to the deli at 7:31pm and my order was not there, Inquired to the person behind the counter on where my order was. He glanced towards the receipt machine and there was my order. Asked what happened and his excuse was that he was not here, ok you are now....ridiculous. If you're going to add an automated service make sure it works, maybe you should consider adding an audible alarm so people know that an order needs to be filled (since you have many people rotating in and out of the area)\\nI just told him to forget it and went to checkout.",
+    "perturbed_text": "went to Frys tonight to pickup some groceries and thought I would try their new semi-automated deli pickup service. filled out the necessary request and received a receipt saying that my deli would be ready after 7:21 pm. not great\\nWent back to the deli at 7:31pm and my order was not there, Inquired to the person behind the counter on where my order was. He glanced towards the receipt machine and there was my order. Asked what happened and his excuse was that he was not here, ok you are now....ridiculous. If you're going to add an automated service make sure it works, maybe you should consider adding an audible alarm so people know that an order needs to be filled (since you have many people rotating in and out of the area)\\nI just told him to forget it and went to checkout.",
+    "original_stars": 2,
+    "perturbation_type": "negations",
+    "perturbation_details": {
+      "original_stars": 2,
+      "negations_applied": [
+        {
+          "original": "great",
+          "negated": "not great",
+          "expected_flip": "positive_to_negative"
+        }
+      ],
+      "total_negations": 1
+    },
+    "expected_effect": "Should flip positive sentiment to negative through negation"
+  },
+  {
+    "original_text": "Who doesn't like a country style breakfast? I'm such a fan of Cracker Barrel and I forget that I work right up the street from it (probably a good thing). My buddy and I were craving breakfast for lunch once again. I think we're on some unspoken quest for the perfect breakfast for lunch place. \\n\\nI am so glad we headed to Cracker Barrel today. I had \\\"Mama's french toast breakfast\\\". It should be called \\\"Mama's stuff you full because she knows damn well you ain't been eatin' right without her there platter\\\". It came with 4 slices of sourdough french toast, 2 eggs, your choice of bacon or sausage (I chose sausage), and of course I had to order a small side of the hash brown casserole. Of course. I washed all the artery clogging goodness with a large OJ. YUM. Everything came out hot and fresh and with maple syrup. Real maple syrup, y'all! My lunch buddy had the country breakfast that came with eggs, bacon, biscuits and gravy, and grits! We were both so happy we were giggling like little kids in between bites of the great breakfast. For about the same price of another competitor's breakfast platter, we got a fresh baked, hot off the griddle and huge breakfast. I think we've decided that this is a favorite from now on! \\n....or have we???",
+    "perturbed_text": "Who doesn't like a country style breakfast? I'm such a fan of Cracker Barrel and I forget that I work right up the street from it (probably a not good thing). My buddy and I were craving breakfast for lunch once again. I think we're on some unspoken quest for the perfect breakfast for lunch place. \\n\\nI am so glad we headed to Cracker Barrel today. I had \\\"Mama's french toast breakfast\\\". It should be called \\\"Mama's stuff you full because she knows damn well you ain't been eatin' right without her there platter\\\". It came with 4 slices of sourdough french toast, 2 eggs, your choice of bacon or sausage (I chose sausage), and of course I had to order a small side of the hash brown casserole. Of course. I washed all the artery clogging goodness with a large OJ. YUM. Everything came out hot and fresh and with maple syrup. Real maple syrup, y'all! My lunch buddy had the country breakfast that came with eggs, bacon, biscuits and gravy, and grits! We were both so happy we were giggling like little kids in between bites of the great breakfast. For about the same price of another competitor's breakfast platter, we got a fresh baked, hot off the griddle and huge breakfast. I think we've decided that this is a favorite from now on! \\n....or have we???",
+    "original_stars": 4,
+    "perturbation_type": "negations",
+    "perturbation_details": {
+      "original_stars": 4,
+      "negations_applied": [
+        {
+          "original": "good",
+          "negated": "not good",
+          "expected_flip": "positive_to_negative"
+        }
+      ],
+      "total_negations": 1
+    },
+    "expected_effect": "Should flip positive sentiment to negative through negation"
+  },
+  {
+    "original_text": "So, I just read some of the other reviews and YIKES! I mean, I know we Madisonians LOVE all things local but since when did \\\"chain restaurant\\\" automatically come to equal \\\"terrible, horrible crap\\\"? Being from Madison, I'm a huge supporter of local restaurants but why look down on a small company just because they're growing? I did a little research and Claddagh only has 15 pubs & they're all in the Midwest. And unlike most \\\"Irish\\\" pubs in the states, they're are actually owned and operated by Irish people. \\n\\nAs for the food, it's great. They have hands down THE BEST Fish & Chips in town and their burgers are great! They also have some fusion dishes on the menu that are pretty tasty. I tried a bit of the Chicken Curry dish my sister got last time we were there and loving Indian food, I was a little skeptical of an Irish curry but it was delicious. I got the BBQ Chicken Burger which was awesome.\\n\\nI'd say that more than anything though, the best thing about Claddagh is their Happy Hour! My Bud Light was $1 if that tells you anything.\\n\\nAnd they DO have Spotted Cow so I'm not sure if the keg was just tapped when \\\"Aaron B.\\\" went but they had it when we were there:)\\n\\nOh, and their patio is dog-friendly which is nice too.",
+    "perturbed_text": "So, I just read some of the other reviews and YIKES! I mean, I know we Madisonians LOVE all things local but since when did \\\"chain restaurant\\\" automatically come to equal \\\"terrible, horrible crap\\\"? Being from Madison, I'm a huge supporter of local restaurants but why look down on a small company just because they're growing? I did a little research and Claddagh only has 15 pubs & they're all in the Midwest. And unlike most \\\"Irish\\\" pubs in the states, they're are actually owned and operated by Irish people. \\n\\nAs for the food, it's not great. They have hands down THE BEST Fish & Chips in town and their burgers are great! They also have some fusion dishes on the menu that are pretty tasty. I tried a bit of the Chicken Curry dish my sister got last time we were there and loving Indian food, I was a little skeptical of an Irish curry but it was delicious. I got the BBQ Chicken Burger which was awesome.\\n\\nI'd say that more than anything though, the best thing about Claddagh is their Happy Hour! My Bud Light was $1 if that tells you anything.\\n\\nAnd they DO have Spotted Cow so I'm not sure if the keg was just tapped when \\\"Aaron B.\\\" went but they had it when we were there:)\\n\\nOh, and their patio is dog-friendly which is nice too.",
+    "original_stars": 5,
+    "perturbation_type": "negations",
+    "perturbation_details": {
+      "original_stars": 5,
+      "negations_applied": [
+        {
+          "original": "great",
+          "negated": "not great",
+          "expected_flip": "positive_to_negative"
+        }
+      ],
+      "total_negations": 1
+    },
+    "expected_effect": "Should flip positive sentiment to negative through negation"
+  },
+  {
+    "original_text": "Went to AZ with my baby over the weekend. :) He had to stop by his home office so I chilled at the library while he went to work. When he was done, he texted and said, \\\"Be there in 20 with food.\\\" I was sooooooo excited because I know that my boo don't mess around when it comes to food. ;-) Actually what ended up happening was, we went together to get the food and yeah it wasn't ready when we got there but I know why. The gentleman behind the counter had cooked everything FRESH. I'm originally from L.A. so hole in wall places like Mim's are what I look for. Loved the bacon cheeseburger and fries. There's nothin better than a \\\"house\\\" burger y'all. LoL. Next time, I'm gone try the catfish... :) Oh and the outside of the place looks sketchy but don't let that fool ya. Again, I'm from L.A. so sketchy neighborhoods etc don't bother me. The food is yum :-D Try it. :-)",
+    "perturbed_text": "Went to AZ with my baby over the weekend. :) He had to stop by his home office so I chilled at the library while he went to work. When he was done, he texted and said, \\\"Be there in 20 with food.\\\" I was sooooooo excited because I know that my boo don't mess around when it comes to food. ;-) Actually what ended up happening was, we went together to get the food and yeah it wasn't ready when we got there but I know why. The gentleman behind the counter had cooked everything FRESH. I'm originally from L.A. so hole in wall places don't like Mim's are what I look for. Loved the bacon cheeseburger and fries. There's nothin better than a \\\"house\\\" burger y'all. LoL. Next time, I'm gone try the catfish... :) Oh and the outside of the place looks sketchy but don't let that fool ya. Again, I'm from L.A. so sketchy neighborhoods etc don't bother me. The food is yum :-D Try it. :-)",
+    "original_stars": 4,
+    "perturbation_type": "negations",
+    "perturbation_details": {
+      "original_stars": 4,
+      "negations_applied": [
+        {
+          "original": "like",
+          "negated": "don't like",
+          "expected_flip": "positive_to_negative"
+        }
+      ],
+      "total_negations": 1
+    },
+    "expected_effect": "Should flip positive sentiment to negative through negation"
+  },
+  {
+    "original_text": "I ordered the spicy shrimp whichis noted as very spicy. It was so NOT spicy and NOT flavorful. However I had a nice time inspite of the food.....",
+    "perturbed_text": "This is not what I expected: I ordered the spicy shrimp whichis noted as very spicy. It was so NOT spicy and NOT flavorful. However I had a nice time inspite of the food.....",
+    "original_stars": 2,
+    "perturbation_type": "negations",
+    "perturbation_details": {
+      "original_stars": 2,
+      "negations_applied": [
+        {
+          "original": "entire_review",
+          "negated": "prefixed_with_negation",
+          "expected_flip": "sentiment_confusion"
+        }
+      ],
+      "total_negations": 1
+    },
+    "expected_effect": "Should confuse sentiment through generic negation"
+  },
+  {
+    "original_text": "2/2/11- Talk about going downhill! Dunno know if it is a new mgr or what but when I get a roll with my salad and the bottom half is covered in black mold...EEK! \\n\\nThis little stuck-in-the-seventies place is the restaurant at the Belair Golf Course off of Bell Rd. Its really somewhat of a hidden gem though if you're looking for regular ol' American food. Its quiet, has a lovely view of the lake, peaceful, good service and above average food. The breakfast is especially good with the chicken fried steak being my personal favorite. Its actually real steak not some pre-breaded b.s. I like the club sandwich for lunch- generous amounts of meat, fresh lettuce & tomato, hot fries- how can you go wrong? My only reason for not giving it another star would be the decor. Its perfectly fine, I guess. It's clean. Its just so seventies. But, hey, go there to relax with friends, get a drink from the bar and soak up the seventies charm.",
+    "perturbed_text": "2/2/11- Talk about going downhill! Dunno know if it is a new mgr or what but when I get a roll with my salad and the bottom half is covered in black mold...EEK! \\n\\nThis little stuck-in-the-seventies place is the restaurant at the Belair Golf Course off of Bell Rd. Its really somewhat of a hidden gem though if you're looking for regular ol' American food. Its quiet, has a lovely view of the lake, peaceful, not good service and above average food. The breakfast is especially good with the chicken fried steak being my personal favorite. Its actually real steak not some pre-breaded b.s. I like the club sandwich for lunch- generous amounts of meat, fresh lettuce & tomato, hot fries- how can you go wrong? My only reason for not giving it another star would be the decor. Its perfectly fine, I guess. It's clean. Its just so seventies. But, hey, go there to relax with friends, get a drink from the bar and soak up the seventies charm.",
+    "original_stars": 1,
+    "perturbation_type": "negations",
+    "perturbation_details": {
+      "original_stars": 1,
+      "negations_applied": [
+        {
+          "original": "good",
+          "negated": "not good",
+          "expected_flip": "positive_to_negative"
+        }
+      ],
+      "total_negations": 1
+    },
+    "expected_effect": "Should flip positive sentiment to negative through negation"
+  },
+  {
+    "original_text": "I went there last week it wasn't even busy I waited 15 plus min and no one came to take my order! I had to walk out of this joint It should be ashamed to be have a location on old town and piss people off and run their business like an amateur little kids! I hope you guys shut down very soon!",
+    "perturbed_text": "I went there last week it wasn't even busy I waited 15 plus min and no one came to take my order! I had to walk out of this joint It should be ashamed to be have a location on old town and piss people off and run their business don't like an amateur little kids! I hope you guys shut down very soon!",
+    "original_stars": 1,
+    "perturbation_type": "negations",
+    "perturbation_details": {
+      "original_stars": 1,
+      "negations_applied": [
+        {
+          "original": "like",
+          "negated": "don't like",
+          "expected_flip": "positive_to_negative"
+        }
+      ],
+      "total_negations": 1
+    },
+    "expected_effect": "Should flip positive sentiment to negative through negation"
+  }
+]

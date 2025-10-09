@@ -20,17 +20,26 @@ class MetricsCalculator:
     
     def compute_accuracy(self, predictions: List[int], labels: List[int]) -> float:
         """
-        Compute accuracy score.
+        Compute accuracy score by comparing AI predictions to human labels.
+        
+        Accuracy = (Number of Correct Predictions) / (Total Number of Predictions)
+        
+        For example:
+        - AI predicts: [5, 4, 3, 2, 1] 
+        - Humans said: [5, 4, 2, 2, 1]
+        - Correct: [✓, ✓, ✗, ✓, ✓] = 4 out of 5 = 80% accuracy
+        
+        This is the most important metric - it tells us how often the AI gets the right answer.
         
         Args:
-            predictions: List of predicted star ratings (1-5)
-            labels: List of ground truth star ratings (1-5)
+            predictions: List of AI-predicted star ratings (1-5) 
+            labels: List of human-labeled star ratings (1-5) from the dataset
             
         Returns:
-            Accuracy score as float between 0 and 1
+            Accuracy score as float between 0.0 (0% correct) and 1.0 (100% correct)
             
         Raises:
-            ValueError: If predictions and labels have different lengths
+            ValueError: If predictions and labels have different lengths or are empty
         """
         if len(predictions) != len(labels):
             raise ValueError(f"Predictions ({len(predictions)}) and labels ({len(labels)}) must have same length")
@@ -54,10 +63,20 @@ class MetricsCalculator:
     
     def compute_macro_f1(self, predictions: List[int], labels: List[int]) -> float:
         """
-        Compute macro-averaged F1 score.
+        Compute macro-averaged F1 score for balanced evaluation across all star ratings.
+        
+        F1 score balances precision and recall. Macro-averaging means we calculate F1 for each 
+        star rating (1-star, 2-star, etc.) separately, then average them. This prevents the 
+        model from just getting good at predicting common ratings (like 4-5 stars) while 
+        ignoring rare ones (like 1-2 stars).
+        
+        This is important because:
+        - Simple accuracy can be misleading if dataset is imbalanced
+        - We want the AI to be good at recognizing ALL types of reviews
+        - Business needs to catch negative reviews (1-2 stars) just as well as positive ones
         
         Args:
-            predictions: List of predicted star ratings (1-5)
+            predictions: List of AI-predicted star ratings (1-5)
             labels: List of ground truth star ratings (1-5)
             
         Returns:

@@ -1,0 +1,4 @@
+source_domain,target_domain,experiment_type,sample_size,accuracy,macro_f1,json_compliance,accuracy_drop,notes
+yelp_review_full,yelp_review_full,baseline,3,0.6667,0.4,1.0,0.0,Baseline performance on source domain
+yelp_review_full,amazon_polarity,domain_shift,3,1.0,0.4,1.0,-0.3333,Significant improvement on Amazon reviews - 33% accuracy gain
+yelp_review_full,imdb,domain_shift,3,0.6667,0.2,1.0,0.0,No degradation on IMDB reviews - maintained performance

@@ -11,6 +11,7 @@ import re
 from typing import Dict, List, Optional, Tuple, Any
 from dataclasses import dataclass
 from datasets import Dataset
+from datetime import datetime
 import json
 
 logger = logging.getLogger(__name__)
@@ -25,6 +26,9 @@ class AdversarialExample:
     perturbation_type: str
     perturbation_details: Dict[str, Any]
     expected_effect: str  # What we expect this perturbation to do
+
+
+# Removed AdversarialDataset wrapper class - using plain dictionary
 
 
 class AdversarialGenerator:
@@ -99,6 +103,123 @@ class AdversarialGenerator:
         ]
         
         logger.info(f"AdversarialGenerator initialized with seed {random_seed}")
+    
+    async def generate_adversarial_dataset(self, 
+                                         dataset,
+                                         perturbation_type: str = None,
+                                         sample_size: int = 50,
+                                         perturbation_types: List[str] = None,
+                                         perturbation_rate: float = 0.1,
+                                         **kwargs) -> Dict[str, Any]:
+        """
+        Generate adversarial dataset with various perturbations.
+        
+        Args:
+            dataset: Original dataset to perturb
+            perturbation_type: Single perturbation type (for compatibility)
+            sample_size: Number of samples to generate adversarial examples for
+            perturbation_types: Types of perturbations to apply
+            perturbation_rate: Rate of perturbation to apply
+            
+        Returns:
+            Dictionary containing adversarial examples and analysis
+        """
+        # Handle both single and multiple perturbation types
+        if perturbation_type and not perturbation_types:
+            perturbation_types = [perturbation_type]
+        elif perturbation_types is None:
+            perturbation_types = ['typos', 'sarcasm', 'negation']
+            
+        logger.info(f"Generating adversarial dataset with {len(perturbation_types)} perturbation types")
+        
+        # Sample from dataset
+        if len(dataset) > sample_size:
+            indices = random.sample(range(len(dataset)), sample_size)
+            sampled_dataset = dataset.select(indices)
+        else:
+            sampled_dataset = dataset
+            
+        results = {
+            'original_samples': len(sampled_dataset),
+            'perturbation_types': perturbation_types,
+            'adversarial_examples': [],
+            'perturbation_stats': {},
+            'timestamp': datetime.now().isoformat()
+        }
+        
+        for perturbation_type in perturbation_types:
+            perturbation_examples = []
+            
+            for i, example in enumerate(sampled_dataset):
+                try:
+                    if perturbation_type == 'typos':
+                        perturbed = self.add_typos(example['text'], typo_rate=perturbation_rate)
+                    elif perturbation_type == 'sarcasm':
+                        perturbed = self.add_sarcasm(example['text'])
+                    elif perturbation_type == 'negation':
+                        perturbed = self.add_negation(example['text'])
+                    else:
+                        continue
+                        
+                    adversarial_example = {
+                        'original_text': example['text'],
+                        'perturbed_text': perturbed,
+                        'original_stars': example.get('stars', example.get('label', 3)),
+                        'perturbation_type': perturbation_type,
+                        'expected_effect': f"Should maintain similar sentiment despite {perturbation_type}"
+                    }
+                    
+                    perturbation_examples.append(adversarial_example)
+                    
+                except Exception as e:
+                    logger.warning(f"Failed to generate {perturbation_type} for example {i}: {e}")
+                    continue
+            
+            results['adversarial_examples'].extend(perturbation_examples)
+            results['perturbation_stats'][perturbation_type] = {
+                'count': len(perturbation_examples),
+                'success_rate': len(perturbation_examples) / len(sampled_dataset) if len(sampled_dataset) > 0 else 0
+            }
+            
+            logger.info(f"Generated {len(perturbation_examples)} {perturbation_type} examples")
+        
+        results['total_adversarial_examples'] = len(results['adversarial_examples'])
+        logger.info(f"Generated {results['total_adversarial_examples']} total adversarial examples")
+        
+        return results
+    
+    def add_typos(self, text: str, typo_rate: float = 0.1) -> str:
+        """Add typos to text."""
+        words = text.split()
+        perturbed_words = []
+        
+        for word in words:
+            if random.random() < typo_rate and len(word) > 2:
+                # Simple character substitution
+                char_idx = random.randint(0, len(word) - 1)
+                chars = list(word)
+                original_char = chars[char_idx].lower()
+                if original_char in self.typo_substitutions:
+                    chars[char_idx] = random.choice(self.typo_substitutions[original_char])
+                perturbed_words.append(''.join(chars))
+            else:
+                perturbed_words.append(word)
+        
+        return ' '.join(perturbed_words)
+    
+    def add_sarcasm(self, text: str) -> str:
+        """Add sarcasm markers to text."""
+        marker = random.choice(self.sarcasm_markers)
+        ending = random.choice(self.sarcasm_endings)
+        return f"{marker} {text} {ending}"
+    
+    def add_negation(self, text: str) -> str:
+        """Add negations to flip sentiment."""
+        for original, negated in self.negation_insertions:
+            if original in text.lower():
+                text = re.sub(r'\b' + re.escape(original) + r'\b', negated, text, flags=re.IGNORECASE)
+                break
+        return text
     
     def generate_typo_example(self, text: str, typo_rate: float = 0.1) -> AdversarialExample:
         """
@@ -290,15 +411,35 @@ class AdversarialGenerator:
                                     examples_per_type: int = 10,
                                     perturbation_types: Optional[List[str]] = None) -> List[AdversarialExample]:
         """
-        Generate adversarial examples for multiple perturbation types.
+        Generate adversarial examples to test AI model robustness.
+        
+        This function creates "challenging" versions of reviews to see if the AI model
+        can still classify them correctly. It's like testing if a student can still
+        solve math problems when the numbers are written messily or in different formats.
+        
+        The three types of challenges:
+        1. Typos: Add realistic spelling errors (like users actually make)
+        2. Sarcasm: Add sarcastic language that flips the apparent meaning
+        3. Negations: Insert "not" or "don't" to flip sentiment
+        
+        This helps us understand:
+        - How robust is our AI to real-world messy input?
+        - What types of language tricks confuse the AI most?
+        - How much does performance degrade under adversarial conditions?
+        - Which prompting strategies are most robust?
         
         Args:
-            dataset: Source dataset
-            examples_per_type: Number of examples to generate per perturbation type
-            perturbation_types: List of perturbation types to apply
+            dataset: Source dataset to create adversarial versions from
+            examples_per_type: How many adversarial examples to create per type (default: 10)
+            perturbation_types: Which types to generate (['typos', 'sarcasm', 'negations'])
             
         Returns:
-            List of AdversarialExample objects
+            List of AdversarialExample objects containing:
+            - original_text: The original review
+            - perturbed_text: The modified (adversarial) version
+            - original_stars: The correct star rating
+            - perturbation_type: Which type of modification was applied
+            - expected_effect: What we expect this perturbation to do
         """
         if perturbation_types is None:
             perturbation_types = ['typos', 'sarcasm', 'negations']

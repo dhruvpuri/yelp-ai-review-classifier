@@ -48,17 +48,34 @@ class ExperimentSummary:
     @classmethod
     def from_experiment_result(cls, result) -> 'ExperimentSummary':
         """Create summary from experiment result."""
-        return cls(
-            experiment_name=result.config.experiment_name,
-            prompt_type=result.config.prompt_type,
-            sample_size=result.config.sample_size,
-            accuracy=result.evaluation_result.metrics.get('accuracy', 0.0),
-            macro_f1=result.evaluation_result.metrics.get('macro_f1', 0.0),
-            json_compliance_rate=result.evaluation_result.json_compliance.get('compliance_rate', 0.0),
-            execution_time=result.execution_time,
-            cache_hit_rate=result.cache_stats.get('hit_rate', 0.0),
-            error_categories=result.evaluation_result.error_analysis.get('prediction_errors', {}).get('error_categories', {})
-        )
+        # Handle both object and dictionary formats
+        if isinstance(result, dict):
+            config = result.get('config', {})
+            evaluation_result = result.get('evaluation_result', {})
+            return cls(
+                experiment_name=config.get('experiment_name', 'unknown'),
+                prompt_type=config.get('prompt_type', 'unknown'),
+                sample_size=config.get('sample_size', 0),
+                accuracy=evaluation_result.get('metrics', {}).get('accuracy', 0.0),
+                macro_f1=evaluation_result.get('metrics', {}).get('macro_f1', 0.0),
+                json_compliance_rate=evaluation_result.get('json_compliance', {}).get('compliance_rate', 0.0),
+                execution_time=result.get('execution_time', 0.0),
+                cache_hit_rate=result.get('cache_stats', {}).get('hit_rate', 0.0),
+                error_categories=evaluation_result.get('error_analysis', {}).get('prediction_errors', {}).get('error_categories', {})
+            )
+        else:
+            # Handle object format
+            return cls(
+                experiment_name=result.config.experiment_name,
+                prompt_type=result.config.prompt_type,
+                sample_size=result.config.sample_size,
+                accuracy=result.evaluation_result.metrics.get('accuracy', 0.0),
+                macro_f1=result.evaluation_result.metrics.get('macro_f1', 0.0),
+                json_compliance_rate=result.evaluation_result.json_compliance.get('compliance_rate', 0.0),
+                execution_time=result.execution_time,
+                cache_hit_rate=result.cache_stats.get('hit_rate', 0.0),
+                error_categories=result.evaluation_result.error_analysis.get('prediction_errors', {}).get('error_categories', {})
+            )
 
 
 class ReportGenerator:
@@ -75,10 +92,26 @@ class ReportGenerator:
         self.experiments.append(result)
         summary = ExperimentSummary.from_experiment_result(result)
         self.summaries.append(summary)
-        logger.info(f"Added experiment to report: {result.config.experiment_name}")
+        
+        # Handle both object and dictionary formats for logging
+        if isinstance(result, dict):
+            experiment_name = result.get('config', {}).get('experiment_name', 'unknown')
+        else:
+            experiment_name = result.config.experiment_name
+        
+        logger.info(f"Added experiment to report: {experiment_name}")
     
     def generate_summary_table(self) -> pd.DataFrame:
-        """Generate summary table of all experiments."""
+        """
+        Generate summary table comparing all experiments for easy analysis.
+        
+        Creates a pandas DataFrame with key metrics from all experiments, making it easy
+        to compare different prompting strategies, see which performed best, and identify
+        patterns. This table is used in reports and can be exported to CSV.
+        
+        Returns:
+            DataFrame with columns for experiment name, accuracy, F1, compliance, timing, etc.
+        """
         if not self.summaries:
             return pd.DataFrame()
         
@@ -134,17 +167,45 @@ class ReportGenerator:
         content += "## Detailed Results\n\n"
         for experiment in self.experiments:
             try:
-                content += f"### {experiment.config.experiment_name}\n\n"
-                content += f"- **Prompt Type**: {experiment.config.prompt_type}\n"
-                content += f"- **Sample Size**: {experiment.config.sample_size}\n"
-                content += f"- **Accuracy**: {experiment.evaluation_result.metrics.get('accuracy', 0):.4f}\n"
-                content += f"- **Macro F1**: {experiment.evaluation_result.metrics.get('macro_f1', 0):.4f}\n"
-                content += f"- **JSON Compliance**: {experiment.evaluation_result.json_compliance.get('compliance_rate', 0):.4f}\n"
-                content += f"- **Execution Time**: {experiment.execution_time:.2f}s\n"
-                content += f"- **Cache Hit Rate**: {experiment.cache_stats.get('hit_rate', 0):.4f}\n\n"
+                # Handle both object and dictionary formats
+                if isinstance(experiment, dict):
+                    config = experiment.get('config', {})
+                    evaluation_result = experiment.get('evaluation_result', {})
+                    experiment_name = config.get('experiment_name', 'unknown')
+                    prompt_type = config.get('prompt_type', 'unknown')
+                    sample_size = config.get('sample_size', 0)
+                    accuracy = evaluation_result.get('metrics', {}).get('accuracy', 0)
+                    macro_f1 = evaluation_result.get('metrics', {}).get('macro_f1', 0)
+                    json_compliance = evaluation_result.get('json_compliance', {}).get('compliance_rate', 0)
+                    execution_time = experiment.get('execution_time', 0)
+                    cache_hit_rate = experiment.get('cache_stats', {}).get('hit_rate', 0)
+                else:
+                    # Object format
+                    experiment_name = experiment.config.experiment_name
+                    prompt_type = experiment.config.prompt_type
+                    sample_size = experiment.config.sample_size
+                    accuracy = experiment.evaluation_result.metrics.get('accuracy', 0)
+                    macro_f1 = experiment.evaluation_result.metrics.get('macro_f1', 0)
+                    json_compliance = experiment.evaluation_result.json_compliance.get('compliance_rate', 0)
+                    execution_time = experiment.execution_time
+                    cache_hit_rate = experiment.cache_stats.get('hit_rate', 0)
+                
+                content += f"### {experiment_name}\n\n"
+                content += f"- **Prompt Type**: {prompt_type}\n"
+                content += f"- **Sample Size**: {sample_size}\n"
+                content += f"- **Accuracy**: {accuracy:.4f}\n"
+                content += f"- **Macro F1**: {macro_f1:.4f}\n"
+                content += f"- **JSON Compliance**: {json_compliance:.4f}\n"
+                content += f"- **Execution Time**: {execution_time:.2f}s\n"
+                content += f"- **Cache Hit Rate**: {cache_hit_rate:.4f}\n\n"
             except Exception as e:
-                logger.warning(f"Failed to add details for experiment {experiment.config.experiment_name}: {e}")
-                content += f"### {experiment.config.experiment_name}\n\nDetails unavailable due to error.\n\n"
+                experiment_name = "unknown"
+                if isinstance(experiment, dict):
+                    experiment_name = experiment.get('config', {}).get('experiment_name', 'unknown')
+                elif hasattr(experiment, 'config'):
+                    experiment_name = experiment.config.experiment_name
+                logger.warning(f"Failed to add details for experiment {experiment_name}: {e}")
+                content += f"### {experiment_name}\n\nDetails unavailable due to error.\n\n"
         
         return content
     

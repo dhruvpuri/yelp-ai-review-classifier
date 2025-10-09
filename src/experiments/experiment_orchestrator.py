@@ -14,7 +14,7 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 from enum import Enum
 
-from ..api.gemini_client import GeminiClient
+from ..api.gemini_client import create_gemini_client
 from ..data.data_manager import DataManager
 from ..evaluation.evaluation_engine import EvaluationEngine
 from ..evaluation.domain_shift_analyzer import DomainShiftAnalyzer
@@ -96,7 +96,9 @@ class OrchestrationResult:
             'config': self.config.to_dict(),
             'orchestration_id': self.orchestration_id,
             'experiment_results': {
-                name: result.serialize_to_json() 
+                name: result.serialize_to_json() if hasattr(result, 'serialize_to_json') 
+                      else json.dumps(result, default=str) if isinstance(result, dict)
+                      else str(result)
                 for name, result in self.experiment_results.items()
             },
             'validation_results': self.validation_results,
@@ -143,9 +145,9 @@ class ExperimentOrchestrator:
         try:
             logger.info("Initializing orchestrator components...")
             
-            # Initialize Gemini client
+            # Initialize AI client
             if not config_manager.api_config.gemini_api_key:
-                logger.error("GEMINI_API_KEY not configured")
+                logger.error("API key not configured")
                 return False
             
             # Create credentials object
@@ -154,8 +156,13 @@ class ExperimentOrchestrator:
                 gemini_api_key=config_manager.api_config.gemini_api_key
             )
             
-            self.gemini_client = GeminiClient(
-                credentials=credentials
+            # Get model name from configuration
+            default_config = config_manager.create_experiment_config()
+            
+            # Create Qwen3-powered client (maintains GeminiClient interface)
+            self.gemini_client = create_gemini_client(
+                model_name=default_config.model_version,
+                enable_cache=True
             )
             
             # Validate API connectivity with a simple test
@@ -168,10 +175,10 @@ class ExperimentOrchestrator:
                 if test_response and test_response.raw_response:
                     logger.info("API connectivity validated successfully")
                 else:
-                    logger.error("Failed to get valid response from Gemini API")
+                    logger.error("Failed to get valid response from AI API")
                     return False
             except Exception as e:
-                logger.error(f"Failed to connect to Gemini API: {e}")
+                logger.error(f"Failed to connect to AI API: {e}")
                 return False
             
             # Initialize data management
@@ -179,18 +186,20 @@ class ExperimentOrchestrator:
             
             # Initialize evaluation components
             self.evaluation_engine = EvaluationEngine(self.gemini_client)
-            self.domain_shift_analyzer = DomainShiftAnalyzer(
+            
+            # Initialize classification controller first
+            self.classification_controller = ClassificationExperimentController(
                 self.gemini_client, self.data_manager, self.evaluation_engine
+            )
+            
+            # Initialize domain shift analyzer with classification controller
+            self.domain_shift_analyzer = DomainShiftAnalyzer(
+                self.classification_controller, self.data_manager, self.evaluation_engine
             )
             self.adversarial_generator = AdversarialGenerator()
             
             # Initialize reporting
             self.report_generator = ReportGenerator()
-            
-            # Initialize classification controller
-            self.classification_controller = ClassificationExperimentController(
-                self.gemini_client, self.data_manager, self.evaluation_engine
-            )
             
             # Store model version info (critical workflow requirement)
             model_info = self.gemini_client.get_model_info()
@@ -497,13 +506,37 @@ class ExperimentOrchestrator:
     
     async def run_orchestrated_experiments(self, config: OrchestrationConfig) -> OrchestrationResult:
         """
-        Run complete orchestrated experiment suite.
+        Run complete orchestrated experiment suite with full workflow management.
+        
+        This is the main orchestration function that coordinates the entire experimental workflow.
+        It's like a conductor managing an orchestra - it ensures all components work together
+        in the right sequence with proper error handling and audit trails.
+        
+        The orchestration workflow:
+        1. Create orchestration record in database for tracking
+        2. Run end-to-end test to validate system is working
+        3. Execute all requested experiment types (zero-shot, few-shot, etc.)
+        4. Link all experiments to orchestration for audit trail
+        5. Check workflow compliance (model logging, prompt auditability, etc.)
+        6. Generate comprehensive reports if requested
+        7. Return complete results with timing and error information
+        
+        This ensures:
+        - Complete audit trail of what was run and when
+        - Proper error handling if any step fails
+        - Workflow compliance for production requirements
+        - Comprehensive reporting for analysis
         
         Args:
-            config: Orchestration configuration
+            config: OrchestrationConfig specifying which experiments to run, sample sizes, etc.
             
         Returns:
-            Complete orchestration results
+            OrchestrationResult containing:
+            - All experiment results with metrics
+            - Validation results from end-to-end tests
+            - Workflow compliance status
+            - Complete execution timing and error logs
+            - Status (completed, failed, etc.)
         """
         start_time = datetime.now()
         error_log = []
@@ -719,15 +752,16 @@ class ExperimentOrchestrator:
         # Generate adversarial examples
         adversarial_results = {}
         for perturbation_type in ["typos", "sarcasm", "negation"]:
-            adversarial_dataset = self.adversarial_generator.generate_adversarial_dataset(
+            adversarial_dataset = await self.adversarial_generator.generate_adversarial_dataset(
                 dataset, perturbation_type, perturbation_rate=0.3
             )
             
             # Run classification on adversarial examples
+            adversarial_sample_size = adversarial_dataset.get('total_adversarial_examples', sample_size)
             experiment_config = self.classification_controller.create_experiment_config(
                 experiment_name=f"{config.experiment_name}_adversarial_{perturbation_type}",
                 prompt_type="zero_shot",
-                sample_size=len(adversarial_dataset)
+                sample_size=adversarial_sample_size
             )
             
             result = await self.classification_controller.run_zero_shot_experiment(experiment_config)
@@ -736,13 +770,40 @@ class ExperimentOrchestrator:
         return adversarial_results
     
     def _get_few_shot_examples(self) -> List[Dict[str, Any]]:
-        """Get few-shot examples covering all star ratings."""
+        """
+        Get few-shot examples covering all star ratings.
+        These examples are shown to the AI before the target review to demonstrate
+        the classification pattern. Must use 'review' key to match template expectations.
+        
+        Returns:
+            List of example dictionaries with 'review', 'stars', and 'explanation' keys
+        """
         return [
-            {"text": "Amazing food and incredible service! Best restaurant ever!", "stars": 5},
-            {"text": "Good food, friendly staff. Would recommend.", "stars": 4},
-            {"text": "Average experience. Food was okay, nothing special.", "stars": 3},
-            {"text": "Poor service and mediocre food. Disappointed.", "stars": 2},
-            {"text": "Terrible experience. Food was cold and service was rude.", "stars": 1}
+            {
+                "review": "Amazing food and incredible service! Best restaurant ever!", 
+                "stars": 5,
+                "explanation": "Extremely positive review with superlatives."
+            },
+            {
+                "review": "Good food, friendly staff. Would recommend.", 
+                "stars": 4,
+                "explanation": "Positive review with clear recommendation."
+            },
+            {
+                "review": "Average experience. Food was okay, nothing special.", 
+                "stars": 3,
+                "explanation": "Neutral review with mixed but average sentiment."
+            },
+            {
+                "review": "Poor service and mediocre food. Disappointed.", 
+                "stars": 2,
+                "explanation": "Negative review with specific complaints."
+            },
+            {
+                "review": "Terrible experience. Food was cold and service was rude.", 
+                "stars": 1,
+                "explanation": "Very negative review with multiple serious issues."
+            }
         ]
     
     async def _generate_comprehensive_reports(self, config: OrchestrationConfig, 
