@@ -37,7 +37,7 @@ class GeminiClient:
                  model_name: str = "qwen/qwen3-8b",
                  model_parameters: Optional[Dict[str, Any]] = None,
                  enable_cache: bool = True,
-                 base_url: str = "http://192.168.0.109:1234"):
+                 base_url: str = None):
         """
         Initialize GeminiClient (now powered by Qwen3).
         
@@ -46,8 +46,13 @@ class GeminiClient:
             model_name: Model name (defaults to Qwen3-8B)
             model_parameters: Model parameters
             enable_cache: Whether to enable caching
-            base_url: LM Studio server URL
+            base_url: LM Studio server URL (if None, reads from QWEN3_BASE_URL env var)
         """
+        import os
+        
+        # Get base URL from environment if not provided
+        if base_url is None:
+            base_url = os.getenv("QWEN3_BASE_URL", "http://192.168.0.109:1234")
         # Convert model parameters to Qwen3 format
         if model_parameters:
             qwen3_params = ModelParameters(
@@ -148,7 +153,7 @@ class GeminiClient:
 
 def create_gemini_client(model_name: str = "qwen/qwen3-8b",
                         enable_cache: bool = True,
-                        base_url: str = "http://192.168.0.109:1234",
+                        base_url: str = None,
                         **model_params) -> GeminiClient:
     """
     Create GeminiClient (now powered by Qwen3-8B).
@@ -159,12 +164,18 @@ def create_gemini_client(model_name: str = "qwen/qwen3-8b",
     Args:
         model_name: Model name (defaults to Qwen3-8B)
         enable_cache: Whether to enable caching
-        base_url: LM Studio server URL
+        base_url: LM Studio server URL (if None, reads from QWEN3_BASE_URL env var)
         **model_params: Model parameters
         
     Returns:
         GeminiClient instance powered by Qwen3-8B
     """
+    import os
+    
+    # Get base URL from environment if not provided
+    if base_url is None:
+        base_url = os.getenv("QWEN3_BASE_URL", "http://192.168.0.109:1234")
+    
     logger.info("Creating GeminiClient (powered by Qwen3-8B)")
     
     return GeminiClient(

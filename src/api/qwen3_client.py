@@ -109,7 +109,7 @@ class Qwen3Client:
                  model_name: str = "qwen/qwen3-8b",
                  model_parameters: Optional[ModelParameters] = None,
                  enable_cache: bool = True,
-                 base_url: str = "http://192.168.0.109:1234"):
+                 base_url: str = None):
         """
         Initialize Qwen3 client.
         
@@ -118,8 +118,14 @@ class Qwen3Client:
             model_name: Qwen3 model name
             model_parameters: Model parameters (uses optimized defaults)
             enable_cache: Whether to enable response caching
-            base_url: LM Studio server URL
+            base_url: LM Studio server URL (if None, reads from QWEN3_BASE_URL env var)
         """
+        import os
+        
+        # Get base URL from environment if not provided
+        if base_url is None:
+            base_url = os.getenv("QWEN3_BASE_URL", "http://192.168.0.109:1234")
+            
         self.credentials = credentials
         self.model_name = model_name
         self.model_parameters = model_parameters or ModelParameters()
@@ -503,7 +509,7 @@ Follow the format precisely and directly."""
 # Convenience function for creating client (replaces create_gemini_client)
 def create_qwen3_client(model_name: str = "qwen/qwen3-8b",
                        enable_cache: bool = True,
-                       base_url: str = "http://192.168.0.109:1234",
+                       base_url: str = None,
                        **model_params) -> Qwen3Client:
     """
     Create and configure Qwen3 client as Gemini replacement.
@@ -511,12 +517,18 @@ def create_qwen3_client(model_name: str = "qwen/qwen3-8b",
     Args:
         model_name: Qwen3 model name
         enable_cache: Whether to enable response caching
-        base_url: LM Studio server URL
+        base_url: LM Studio server URL (if None, reads from QWEN3_BASE_URL env var)
         **model_params: Model parameters to override defaults
         
     Returns:
         Configured Qwen3Client instance
     """
+    import os
+    
+    # Get base URL from environment if not provided
+    if base_url is None:
+        base_url = os.getenv("QWEN3_BASE_URL", "http://192.168.0.109:1234")
+    
     # Create model parameters with optimized defaults
     model_parameters = ModelParameters(**model_params)
     
