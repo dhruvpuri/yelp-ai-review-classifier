@@ -33,7 +33,7 @@ Cost per model, from the same files (`results/main/modernbert_base_seed42.json`,
 |---|---|---|---|
 | DistilBERT + LoRA | 67,846,666 (889,349 trainable) | 4.1 MB (adapter and classifier head) | 10.46 ms, batches of 32, fp32 |
 | ModernBERT-base | 149,608,709 | 574.2 MB | 5.92 to 6.10 ms across the three seeds, batches of 32, bf16 |
-| Qwen3.6-35B-A3B Q4 | not recorded | 21,613 MB file | median 2,164 ms, one request at a time |
+| Qwen3.6-35B-A3B Q4 | about 35 billion, going by the model name | 21,613 MB file | median 2,164 ms, one request at a time |
 
 These timings are not like for like. The encoders ran in batches of 32 on the GPU. The language model ran one request at a time through llama-server, with default memory mapping, while the machine had 10.1 GB of free RAM. The server's own counters in `results/main/prompted_zeroshot.json` give a median prefill speed of 74.18 tokens per second and a median decode speed of 17.50 tokens per second. See the prompted baseline section for details.
 
