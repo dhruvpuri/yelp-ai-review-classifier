@@ -52,7 +52,7 @@ class GeminiClient:
         
         # Get base URL from environment if not provided
         if base_url is None:
-            base_url = os.getenv("QWEN3_BASE_URL", "http://192.168.0.109:1234")
+            base_url = os.getenv("QWEN3_BASE_URL", "http://localhost:1234")
         # Convert model parameters to Qwen3 format
         if model_parameters:
             qwen3_params = ModelParameters(
@@ -174,7 +174,7 @@ def create_gemini_client(model_name: str = "qwen/qwen3-8b",
     
     # Get base URL from environment if not provided
     if base_url is None:
-        base_url = os.getenv("QWEN3_BASE_URL", "http://192.168.0.109:1234")
+        base_url = os.getenv("QWEN3_BASE_URL", "http://localhost:1234")
     
     logger.info("Creating GeminiClient (powered by Qwen3-8B)")
     

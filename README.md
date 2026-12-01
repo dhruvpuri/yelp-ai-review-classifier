@@ -11,21 +11,19 @@ An advanced AI system for classifying Yelp reviews featuring **custom fine-tuned
 This project demonstrates advanced AI/ML engineering skills through **custom model fine-tuning** and comprehensive evaluation:
 
 ### 🔥 **Core Achievement: Custom Fine-Tuned Model**
-- **Fine-tuned DistilBERT** with LoRA on 10,000 Yelp reviews
+- **Fine-tuned DistilBERT** with LoRA on 2,000 Yelp reviews (evaluated on 500)
 - **Implemented from scratch** using Google Colab with GPU acceleration
-- **Domain shift analysis** across Yelp → Amazon → IMDB datasets
-- **Discovered accuracy paradox** - a critical finding for production AI systems
+- **Domain shift check** on 1,000 Amazon and 1,000 IMDB reviews, scored by the 5-class Yelp model
 
 ### 🚀 **Advanced Prompt Engineering**
 - **Multiple LLM strategies**: Zero-shot, few-shot, chain-of-thought, multi-objective
 - **Local Qwen3-8B deployment** for zero-cost inference
-- **Statistical validation** with confidence intervals and significance testing
 - **Production architecture** with comprehensive testing and monitoring
 
 ## ✅ System Status
 
 **AI Backend**: ✅ Qwen3-8B (Superior Performance, Zero Cost)  
-**Validation Status**: ✅ 80% Accuracy with 100% JSON Compliance  
+**Validation Status**: ✅ Small smoke runs completed with 100% JSON compliance (see Prompt Engineering Performance)  
 **Implementation**: ✅ All tasks completed + Qwen3 Integration  
 **Documentation**: ✅ Comprehensive guides and reports  
 **Project State**: ✅ Clean and optimized
@@ -33,7 +31,7 @@ This project demonstrates advanced AI/ML engineering skills through **custom mod
 ## Project Structure
 
 ```
-yelp-review-ai-system/
+yelp-ai-review-classifier/
 ├── src/                    # Core source code
 │   ├── api/               # Qwen3-8B API client (Gemini-compatible interface)
 │   ├── config/            # Configuration management
@@ -47,12 +45,9 @@ yelp-review-ai-system/
 │   └── utils/             # Utility functions
 
 ├── tests/                  # Test suite
-├── docs/                   # Documentation
 
 ├── data/                   # Database files
-├── data_cache/             # Dataset cache
 ├── outputs/                # Generated reports and results
-├── logs/                   # Application logs
 ├── run_system.py           # Main entry point
 ├── requirements.txt        # Python dependencies
 ├── setup.py               # Package setup
@@ -124,10 +119,10 @@ Fine Tuning Using Google Colab.ipynb
 
 **Key Implementation Details:**
 - **Model**: DistilBERT with LoRA (Low-Rank Adaptation)
-- **Dataset**: 10,000 Yelp reviews (5-star classification)
+- **Dataset**: 2,000 Yelp reviews for training and 500 for evaluation (5-star classification)
 - **Training**: 3 epochs on Google Colab T4 GPU
-- **Optimization**: Custom learning rate scheduling and batch optimization
-- **Evaluation**: Cross-domain testing on Amazon and IMDB datasets
+- **Settings**: learning rate 2e-5, batch size 16, weight decay 0.01, LoRA rank 16
+- **Evaluation**: Cross-domain testing on 1,000 Amazon and 1,000 IMDB reviews
 
 ### Usage Examples
 
@@ -177,7 +172,8 @@ result = await run_orchestrated_experiments(
     sample_size=50
 )
 
-print(f"Accuracy: {result.metrics['accuracy']}")
+zero_shot = result.experiment_results["zero_shot"]
+print(f"Accuracy: {zero_shot.evaluation_result.metrics['accuracy']}")
 ```
 
 ## 🚀 Qwen3-8B Integration
@@ -185,34 +181,21 @@ print(f"Accuracy: {result.metrics['accuracy']}")
 ### **Superior Performance with Zero Cost**
 This system has been upgraded to use **Qwen3-8B** as the backend AI model, providing:
 
-- **🎯 80% Accuracy**: Superior performance compared to commercial alternatives
 - **💰 Zero Cost**: No API fees - runs entirely locally
 - **🔒 Complete Privacy**: All data processing happens on your machine
-- **⚡ Fast Response**: Optimized for real-time classification
 - **🔄 Drop-in Compatibility**: All existing code works without modification
-
-### **Performance Comparison**
-| Metric | Gemini API | Qwen3-8B Local | Winner |
-|--------|------------|----------------|---------|
-| **Accuracy** | 60% | 80% | 🏆 **Qwen3** |
-| **JSON Compliance** | 80-100% | **100%** | 🏆 **Qwen3** |
-| **Cost per 1000 requests** | $2.50 | **$0.00** | 🏆 **Qwen3** |
-| **Data Privacy** | External API | **Local Only** | 🏆 **Qwen3** |
-| **Response Time** | Variable | **1.3s avg** | 🏆 **Qwen3** |
-
 
 ## 🔧 Key Features
 
 ### 🔥 **Custom Model Fine-Tuning**
-- **DistilBERT + LoRA**: Efficient fine-tuning on 10,000 Yelp reviews
+- **DistilBERT + LoRA**: Efficient fine-tuning on 2,000 Yelp reviews
 - **Google Colab Implementation**: Complete training pipeline with GPU optimization
 - **Domain Shift Analysis**: Systematic evaluation across Yelp, Amazon, IMDB
-- **Research Insights**: Accuracy paradox discovery and mitigation strategies
+- **Cross-domain scores**: Amazon and IMDB results, with the label-handling caveat noted below
 
 ### 🚀 **Advanced Prompt Engineering**
 - **Multiple Strategies**: Zero-shot, few-shot, chain-of-thought, multi-objective
 - **Local LLM Integration**: Qwen3-8B deployment with zero API costs
-- **Statistical Validation**: Rigorous performance analysis with confidence intervals
 - **Business Intelligence**: Actionable insights beyond simple classification
 
 ### 📊 **Comprehensive Evaluation**
@@ -225,7 +208,7 @@ This system has been upgraded to use **Qwen3-8B** as the backend AI model, provi
 
 Key environment variables (see `.env.template`):
 
-- `QWEN3_BASE_URL`: LM Studio server URL (default: `http://192.168.0.109:1234`)
+- `QWEN3_BASE_URL`: LM Studio server URL (default: `http://localhost:1234`)
 - `DEFAULT_SAMPLE_SIZE`: Reviews per experiment (default: 200)
 - `USE_CACHE`: Enable response caching for development
 - `LOG_LEVEL`: Logging verbosity (INFO, DEBUG, etc.)
@@ -301,55 +284,50 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## � Key  Results & Achievements
 
 ### 🔥 **Fine-Tuning Results (Main Achievement)**
-- **Custom DistilBERT Model**: Fine-tuned on 10,000 Yelp reviews using LoRA
-- **Training Setup**: Google Colab with T4 GPU, 3 epochs, optimized hyperparameters
+- **Custom DistilBERT Model**: Fine-tuned on 2,000 Yelp reviews using LoRA, evaluated on 500
+- **Training Setup**: Google Colab with T4 GPU, 3 epochs
 - **Base Performance**: 43.4% accuracy, 0.350 Macro-F1 on Yelp dataset
-- **Critical Discovery**: Accuracy paradox in domain shift scenarios
 
-### 📊 **Domain Shift Analysis (Research Contribution)**
-| Dataset | Domain | Accuracy | Macro-F1 | F1 Drop |
-|---------|--------|----------|----------|---------|
-| **Yelp** | Restaurants | 43.4% | 0.350 | Baseline |
-| **Amazon** | Products | 45.1% | 0.172 | **-50.9%** |
-| **IMDB** | Movies | 49.3% | 0.214 | **-38.9%** |
+### 📊 **Domain Shift Check**
+Results from the Colab notebook (`Fine Tuning Using Google Colab.ipynb`), one run each:
 
-**Key Finding**: Model maintains accuracy but loses semantic understanding across domains
+| Dataset | Domain | Classes | Eval samples | Accuracy | Macro-F1 |
+|---------|--------|---------|--------------|----------|----------|
+| **Yelp** | Restaurants | 5 | 500 | 43.4% | 0.350 |
+| **Amazon** (polarity) | Products | 2 | 1,000 | 45.1% | 0.172 |
+| **IMDB** | Movies | 2 | 1,000 | 49.3% | 0.214 |
+
+Amazon polarity and IMDB have two classes (0 and 1), while the model predicts five. The script passes those labels to the model unchanged, so labels 0 and 1 are scored against the model's 1-star and 2-star classes. The Amazon and IMDB numbers are not comparable with the Yelp number.
 
 ### 🚀 **Prompt Engineering Performance**
-- **Zero-Shot**: 72% accuracy baseline
-- **Few-Shot**: 78% accuracy (+6 percentage points)  
-- **Chain-of-Thought**: 81% accuracy (+9 percentage points)
-- **Multi-Objective**: 76% accuracy with 94% JSON compliance
+These are small smoke runs against the local Qwen3-8B server, not a benchmark. Values come from the tracked `outputs/<strategy>_report.json` files.
+
+| Strategy | Reviews | Accuracy | JSON compliance |
+|----------|---------|----------|-----------------|
+| Zero-shot | 5 | 0.6 | 1.0 |
+| Few-shot | 5 | 0.8 | 1.0 |
+| Chain-of-thought | 5 | 0.8 | 1.0 |
+| Multi-objective | 20 | none reported | 1.0 |
+
+The multi-objective report scores responses with an LLM judge instead of star accuracy. The model cost per request is recorded as 0.0 in all four reports.
 
 ## 🎓 Technical Skills Demonstrated
 
 ### 🔥 **Model Fine-Tuning (Core Expertise)**
 - **Custom Model Training**: DistilBERT fine-tuning with LoRA adaptation
 - **GPU Optimization**: Efficient training on Google Colab T4 GPUs
-- **Hyperparameter Tuning**: Learning rate scheduling, batch optimization
 - **Domain Adaptation**: Cross-domain evaluation and robustness analysis
-- **Research Discovery**: Identified accuracy paradox in domain shift scenarios
 
 ### 🚀 **Advanced Prompt Engineering**
 - **Multi-Strategy Implementation**: Zero-shot, few-shot, chain-of-thought, multi-objective
-- **Statistical Validation**: Confidence intervals, significance testing, effect sizes
 - **Local LLM Deployment**: Qwen3-8B integration with zero operational costs
-- **JSON Compliance**: 94-100% structured output reliability
+- **JSON Compliance**: 100% in the four tracked smoke runs (5 to 20 reviews each)
 
 ### 🏗️ **Production-Ready Architecture**
-- **Modular Design**: 11 distinct modules with clear separation of concerns
+- **Modular Design**: separate packages for API client, data, database, evaluation, experiments, prompts and reporting
 - **Async Programming**: Concurrent API calls and non-blocking operations
 - **Database Design**: SQLite schema with complete audit trails
-- **Comprehensive Testing**: 100% system validation with automated testing
-
-## 📊 Performance Benchmarks
-
-| Metric | Zero-Shot | Few-Shot | Chain-of-Thought | Multi-Objective |
-|--------|-----------|----------|------------------|-----------------|
-| **Accuracy** | 72% | 78% | **81%** | 76% |
-| **JSON Compliance** | 89% | 92% | 95% | **94%** |
-| **Avg Response Time** | 1.2s | 1.4s | 1.8s | 2.1s |
-| **Cost per Prediction** | **$0.0003** | $0.0004 | $0.0005 | $0.0006 |
+- **System Validation**: `tests/validate_system.py` checks setup, database and core functions; the tracked `outputs/SYSTEM_VALIDATION_REPORT.md` records 46 of 46 checks passing
 
 ## 📚 Documentation
 

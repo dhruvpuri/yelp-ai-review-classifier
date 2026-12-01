@@ -16,6 +16,7 @@ if project_root not in sys.path:
 
 # Basic logging setup
 import logging
+Path('logs').mkdir(exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',

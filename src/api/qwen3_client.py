@@ -124,7 +124,7 @@ class Qwen3Client:
         
         # Get base URL from environment if not provided
         if base_url is None:
-            base_url = os.getenv("QWEN3_BASE_URL", "http://192.168.0.109:1234")
+            base_url = os.getenv("QWEN3_BASE_URL", "http://localhost:1234")
             
         self.credentials = credentials
         self.model_name = model_name
@@ -527,7 +527,7 @@ def create_qwen3_client(model_name: str = "qwen/qwen3-8b",
     
     # Get base URL from environment if not provided
     if base_url is None:
-        base_url = os.getenv("QWEN3_BASE_URL", "http://192.168.0.109:1234")
+        base_url = os.getenv("QWEN3_BASE_URL", "http://localhost:1234")
     
     # Create model parameters with optimized defaults
     model_parameters = ModelParameters(**model_params)
