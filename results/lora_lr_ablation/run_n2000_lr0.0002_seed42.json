@@ -1,0 +1,92 @@
+{
+  "config": {
+    "train_size": 2000,
+    "learning_rate": 0.0002,
+    "seed": 42,
+    "model": "distilbert/distilbert-base-uncased",
+    "batch_size": 16,
+    "epochs": 3,
+    "weight_decay": 0.01,
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.1,
+      "target_modules": [
+        "q_lin",
+        "v_lin"
+      ],
+      "task_type": "SEQ_CLS"
+    },
+    "lr_scheduler": "SchedulerType.LINEAR",
+    "warmup_steps": 0,
+    "optimizer": "OptimizerNames.ADAMW_TORCH_FUSED",
+    "max_grad_norm": 1.0,
+    "fp16": false,
+    "bf16": false,
+    "max_length": 512,
+    "padding": "dynamic per batch",
+    "log_every_steps": 25,
+    "val_size": 5000,
+    "val_seed": 1234,
+    "eval_size": 500,
+    "best_model_metric": "validation loss (5,000-review set)"
+  },
+  "trainable_params": 889349,
+  "total_params": 67846666,
+  "trainable_param_groups": [
+    "lora_A",
+    "lora_B",
+    "modules_to_save.default"
+  ],
+  "per_epoch": [
+    {
+      "epoch": 1,
+      "train_loss_mean": 1.2825316166877747,
+      "val_loss": 1.0528837442398071,
+      "val_accuracy": 0.5344,
+      "val_f1": 0.526161035856268
+    },
+    {
+      "epoch": 2,
+      "train_loss_mean": 0.9807115759849548,
+      "val_loss": 1.006104826927185,
+      "val_accuracy": 0.5572,
+      "val_f1": 0.5571839611125303
+    },
+    {
+      "epoch": 3,
+      "train_loss_mean": 0.9196878833770752,
+      "val_loss": 1.0074907541275024,
+      "val_accuracy": 0.5596,
+      "val_f1": 0.5559957166391445
+    }
+  ],
+  "best_epoch": 2,
+  "final_train_loss_last_epoch": 0.9196878833770752,
+  "best_model_val": {
+    "loss": 1.006104826927185,
+    "accuracy": 0.5572,
+    "f1": 0.5571839611125303
+  },
+  "best_model_eval500": {
+    "loss": 0.9622159600257874,
+    "accuracy": 0.606,
+    "f1": 0.6035271673701178
+  },
+  "timing": {
+    "train_minutes": 4.80095610221227,
+    "train_plus_final_eval_minutes": 5.710474606355032
+  },
+  "peak_gpu_memory_allocated_mib": 2402.51123046875,
+  "peak_gpu_memory_reserved_mib": 3154.0,
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "scikit-learn": "1.9.1",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  }
+}

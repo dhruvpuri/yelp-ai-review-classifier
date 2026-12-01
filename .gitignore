@@ -125,3 +125,9 @@ Thumbs.db
 *.temp
 temp/
 tmp/
+# Model checkpoints and caches
+checkpoint-*/
+*.safetensors
+*.pt
+*.gguf
+hf-cache/
