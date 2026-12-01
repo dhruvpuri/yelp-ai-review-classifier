@@ -24,6 +24,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 import evaluate as ev  # noqa: E402
 import yelp_data  # noqa: E402
+from yelp_metrics import metrics_from_predictions, parse_stars  # noqa: E402
 
 SYSTEM = ("You rate Yelp reviews. Reply with a single digit from 1 to 5 (1 = worst, 5 = best) "
           "and nothing else.")
@@ -47,10 +48,9 @@ def pick_examples(train) -> list[tuple[str, int]]:
 
 
 def parse(reply: str) -> int:
-    for ch in reply:
-        if ch in "12345":
-            return int(ch) - 1
-    return -1
+    """Label 0-4 from a reply, or -1 when it has no digit 1-5."""
+    stars = parse_stars(reply)
+    return -1 if stars is None else stars - 1
 
 
 def chat(url: str, messages: list[dict]) -> dict:
@@ -124,7 +124,7 @@ def main():
                "prompt": {"system": SYSTEM, "user_template": "Review:\n{review[:2000]}",
                           "few_shot_examples": [{"stars": s + 1, "review": t[:MAX_CHARS]} for t, s in shots]
                           if prefix else []},
-               "sets": {"yelp_test_1000": ev.metrics_from_predictions(preds, labels[:n])},
+               "sets": {"yelp_test_1000": metrics_from_predictions(preds, labels[:n])},
                "per_review": [{"true": int(l) + 1, "pred": int(q) + 1 if q >= 0 else None, "reply": rp}
                               for l, q, rp in zip(labels[:n], preds, replies)]}
         (ev.RESULTS_DIR / f"prompted_{mode}{args.out_suffix}.json").write_text(json.dumps(out, indent=2))

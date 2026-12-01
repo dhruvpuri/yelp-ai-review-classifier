@@ -28,6 +28,16 @@ NUM_LABELS = 5
 DATASET_ID = "Yelp/yelp_review_full"  # canonical hub id of yelp_review_full
 
 
+def label_to_stars(label: int) -> int:
+    """Dataset label 0-4 to a 1-5 star rating."""
+    return label + 1
+
+
+def stars_to_label(stars: int) -> int:
+    """Star rating 1-5 to the dataset label 0-4."""
+    return stars - 1
+
+
 def stratified(labels: np.ndarray, pool: np.ndarray, size: int, seed: int) -> np.ndarray:
     """`size` indices from `pool`, equal count per class, shuffled."""
     rng = np.random.default_rng(seed)
