@@ -1,0 +1,59 @@
+{
+  "config": {
+    "model": "answerdotai/ModernBERT-base",
+    "seed": 43,
+    "learning_rate": 5e-05,
+    "batch_size": 32,
+    "epochs": 3,
+    "max_length": 256,
+    "weight_decay": 0.01,
+    "lr_scheduler": "linear",
+    "warmup_ratio": 0.1,
+    "precision": "bf16 mixed",
+    "optimizer": "OptimizerNames.ADAMW_TORCH_FUSED",
+    "max_grad_norm": 1.0,
+    "padding": "dynamic (per batch)",
+    "train_size": 10000,
+    "val_size": 5000,
+    "best_model_metric": "validation loss"
+  },
+  "params": 149608709,
+  "per_epoch": [
+    {
+      "epoch": 1,
+      "train_loss_mean": 1.1147674539218695,
+      "val_loss": 0.8413956761360168,
+      "val_accuracy": 0.634,
+      "val_f1": 0.6280879286389821
+    },
+    {
+      "epoch": 2,
+      "train_loss_mean": 0.7024347287016555,
+      "val_loss": 0.8225660920143127,
+      "val_accuracy": 0.6468,
+      "val_f1": 0.6416328897248357
+    },
+    {
+      "epoch": 3,
+      "train_loss_mean": 0.32547512855202243,
+      "val_loss": 1.1253453493118286,
+      "val_accuracy": 0.6368,
+      "val_f1": 0.6375997152978592
+    }
+  ],
+  "best_epoch": 2,
+  "final_train_loss_last_epoch": 0.32547512855202243,
+  "train_minutes": 10.558106863498688,
+  "peak_gpu_memory_allocated_mib": 6911.4609375,
+  "peak_gpu_memory_reserved_mib": 7534.0,
+  "model_dir_name": "ModernBERT-base_seed43",
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "transformers": "5.24.1",
+    "datasets": "5.2.0",
+    "scikit-learn": "1.9.1",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  }
+}

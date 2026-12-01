@@ -13,12 +13,14 @@ subset after a warm-up. Results go to results/main/<name>.json and a confusion-m
 import argparse
 import csv
 import json
+import re
 import time
 from pathlib import Path
 
 import numpy as np
 
 import yelp_data
+from yelp_metrics import metrics_from_predictions
 
 REPO_ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = REPO_ROOT / "results" / "main"
@@ -44,16 +46,6 @@ def amazon_subset(results_dir: Path):
                     "indices": idx.tolist()}))
     sub = df.iloc[idx]
     return sub["text"].astype(str).tolist(), sub["label"].tolist()
-
-
-def metrics_from_predictions(preds: np.ndarray, labels: np.ndarray) -> dict:
-    from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
-
-    return {"n": int(len(labels)),
-            "accuracy": float(accuracy_score(labels, preds)),
-            "macro_f1": float(f1_score(labels, preds, labels=range(5), average="macro")),
-            "off_by_one_accuracy": float(np.mean(np.abs(preds - labels) <= 1)),
-            "confusion_matrix": confusion_matrix(labels, preds, labels=range(5)).tolist()}
 
 
 def dir_size_mb(path: Path) -> float:
@@ -149,8 +141,13 @@ def plot_confusions(name: str, result: dict) -> None:
     plt.close(fig)
 
 
+def model_group(name: str) -> str:
+    """Model name without its trailing _seed<N>, so seeds of one model share a group."""
+    return re.sub(r"_seed\d+$", "", name)
+
+
 def summarize(_args):
-    rows = []
+    rows, per_group = [], {}
     for p in sorted(RESULTS_DIR.glob("*.json")):
         d = json.loads(p.read_text())
         if "sets" not in d:
@@ -159,12 +156,22 @@ def summarize(_args):
             rows.append([d["name"], d["kind"], key, m["n"], round(m["accuracy"], 4), round(m["macro_f1"], 4),
                          round(m["off_by_one_accuracy"], 4), round(d["ms_per_review_batch32"], 2),
                          d["params"], d["checkpoint_size_mb"] and round(d["checkpoint_size_mb"], 1)])
+            per_group.setdefault((model_group(d["name"]), d["kind"], key), []).append(m)
     with open(RESULTS_DIR / "summary.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["model", "kind", "eval_set", "n", "accuracy", "macro_f1", "off_by_one_accuracy",
                     "ms_per_review (batch 32; prompted: sequential)", "params", "checkpoint_mb"])
         w.writerows(rows)
-    print(f"wrote summary.csv with {len(rows)} rows")
+    metrics = ("accuracy", "macro_f1", "off_by_one_accuracy")
+    with open(RESULTS_DIR / "summary_by_model.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["model", "kind", "eval_set", "n_seeds"]
+                   + [f"{m}_{stat}" for m in metrics for stat in ("mean", "min", "max")])
+        for (group, kind, key), ms in per_group.items():
+            vals = [[m[k] for m in ms] for k in metrics]
+            w.writerow([group, kind, key, len(ms)]
+                       + [round(f(v), 4) for v in vals for f in (np.mean, min, max)])
+    print(f"wrote summary.csv ({len(rows)} rows) and summary_by_model.csv ({len(per_group)} rows)")
 
 
 def main():

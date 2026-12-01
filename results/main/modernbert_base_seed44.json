@@ -1,0 +1,146 @@
+{
+  "name": "modernbert_base_seed44",
+  "model_dir": "ModernBERT-base_seed44",
+  "kind": "full",
+  "params": 149608709,
+  "checkpoint_size_mb": 574.1504440307617,
+  "inference": {
+    "padding": "longest",
+    "max_length": 256,
+    "autocast_bf16": true,
+    "batch_size": 32
+  },
+  "sets": {
+    "yelp_test_10000": {
+      "n": 10000,
+      "accuracy": 0.6352,
+      "macro_f1": 0.6372343573873641,
+      "off_by_one_accuracy": 0.9741,
+      "confusion_matrix": [
+        [
+          1499,
+          424,
+          58,
+          11,
+          8
+        ],
+        [
+          426,
+          1112,
+          440,
+          20,
+          2
+        ],
+        [
+          49,
+          331,
+          1313,
+          299,
+          8
+        ],
+        [
+          11,
+          16,
+          442,
+          1333,
+          198
+        ],
+        [
+          8,
+          9,
+          59,
+          829,
+          1095
+        ]
+      ]
+    },
+    "yelp_test_1000": {
+      "n": 1000,
+      "accuracy": 0.619,
+      "macro_f1": 0.6205959418267334,
+      "off_by_one_accuracy": 0.972,
+      "confusion_matrix": [
+        [
+          140,
+          51,
+          6,
+          3,
+          0
+        ],
+        [
+          45,
+          118,
+          36,
+          1,
+          0
+        ],
+        [
+          6,
+          38,
+          125,
+          30,
+          1
+        ],
+        [
+          1,
+          2,
+          40,
+          137,
+          20
+        ],
+        [
+          0,
+          0,
+          8,
+          93,
+          99
+        ]
+      ]
+    },
+    "amazon_test_5000": {
+      "n": 5000,
+      "accuracy": 0.5534,
+      "macro_f1": 0.5542560033421605,
+      "off_by_one_accuracy": 0.9312,
+      "confusion_matrix": [
+        [
+          646,
+          251,
+          80,
+          10,
+          13
+        ],
+        [
+          261,
+          458,
+          255,
+          19,
+          7
+        ],
+        [
+          56,
+          167,
+          633,
+          117,
+          27
+        ],
+        [
+          16,
+          15,
+          344,
+          440,
+          185
+        ],
+        [
+          24,
+          3,
+          74,
+          309,
+          590
+        ]
+      ]
+    }
+  },
+  "ms_per_review_batch32": 6.09919640001317,
+  "peak_gpu_memory_allocated_mib": 1042.279296875
+}

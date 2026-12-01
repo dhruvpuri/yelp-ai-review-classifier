@@ -1,0 +1,8 @@
+model,kind,eval_set,n_seeds,accuracy_mean,accuracy_min,accuracy_max,macro_f1_mean,macro_f1_min,macro_f1_max,off_by_one_accuracy_mean,off_by_one_accuracy_min,off_by_one_accuracy_max
+distilbert_lora_n10000_lr2e-4,lora,yelp_test_10000,1,0.5976,0.5976,0.5976,0.5955,0.5955,0.5955,0.9534,0.9534,0.9534
+distilbert_lora_n10000_lr2e-4,lora,yelp_test_1000,1,0.586,0.586,0.586,0.5849,0.5849,0.5849,0.955,0.955,0.955
+distilbert_lora_n10000_lr2e-4,lora,amazon_test_5000,1,0.492,0.492,0.492,0.4731,0.4731,0.4731,0.884,0.884,0.884
+modernbert_base,full,yelp_test_10000,3,0.6385,0.634,0.6464,0.6346,0.625,0.6416,0.971,0.9667,0.9741
+modernbert_base,full,yelp_test_1000,3,0.6127,0.602,0.619,0.6088,0.5931,0.6206,0.97,0.967,0.972
+modernbert_base,full,amazon_test_5000,3,0.5587,0.5534,0.5616,0.5502,0.5478,0.5543,0.9267,0.9232,0.9312
+prompted_zeroshot,prompted,yelp_test_1000,1,0.662,0.662,0.662,0.6568,0.6568,0.6568,0.98,0.98,0.98
