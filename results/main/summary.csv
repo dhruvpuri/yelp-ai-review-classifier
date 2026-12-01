@@ -1,0 +1,7 @@
+model,kind,eval_set,n,accuracy,macro_f1,off_by_one_accuracy,ms_per_review (batch 32; prompted: sequential),params,checkpoint_mb
+distilbert_lora_n10000_lr2e-4_seed43,lora,yelp_test_10000,10000,0.5976,0.5955,0.9534,10.46,67846666,4.1
+distilbert_lora_n10000_lr2e-4_seed43,lora,yelp_test_1000,1000,0.586,0.5849,0.955,10.46,67846666,4.1
+distilbert_lora_n10000_lr2e-4_seed43,lora,amazon_test_5000,5000,0.492,0.4731,0.884,10.46,67846666,4.1
+modernbert_base_seed42,full,yelp_test_10000,10000,0.634,0.625,0.9667,5.92,149608709,574.2
+modernbert_base_seed42,full,yelp_test_1000,1000,0.602,0.5931,0.967,5.92,149608709,574.2
+modernbert_base_seed42,full,amazon_test_5000,5000,0.5616,0.5486,0.9232,5.92,149608709,574.2
